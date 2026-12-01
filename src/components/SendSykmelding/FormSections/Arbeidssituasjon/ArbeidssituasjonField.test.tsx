@@ -33,6 +33,15 @@ describe('ArbeidssituasjonField', () => {
         expect(screen.getByTestId('value')).toHaveTextContent('PERMITTERT')
     })
 
+    it('skal vise og velge Vernepliktig', async () => {
+        render(<ArbeidssituasjonFieldInForm harAvventendePeriode={false} />)
+
+        await userEvent.click(screen.getByRole('radio', { name: /Vernepliktig/i }))
+
+        expect(screen.getByRole('radio', { name: /Vernepliktig/i })).toBeChecked()
+        expect(screen.getByTestId('value')).toHaveTextContent('VERNEPLIKTIG')
+    })
+
     it('skal deaktivere alt unntatt ansatt når harAvventendePeriode er true', () => {
         render(<ArbeidssituasjonFieldInForm harAvventendePeriode />)
 
@@ -50,5 +59,17 @@ describe('ArbeidssituasjonField', () => {
         await userEvent.click(screen.getByRole('radio', { name: /Annet/i }))
 
         expect(screen.getByText(/Sykmeldingen gjelder arbeidet du er sykmeldt fra/i)).toBeInTheDocument()
+        expect(screen.queryByText(/dagen etter du blir dimittert/i)).not.toBeInTheDocument()
+    })
+
+    it('skal vise info-alert når bruker velger vernepliktig', async () => {
+        render(<ArbeidssituasjonFieldInForm harAvventendePeriode={false} />)
+
+        expect(screen.queryByText(/dagen etter du blir dimittert/i)).not.toBeInTheDocument()
+
+        await userEvent.click(screen.getByRole('radio', { name: /Vernepliktig/i }))
+
+        expect(screen.getByText(/dagen etter du blir dimittert/i)).toBeInTheDocument()
+        expect(screen.queryByText(/Sykmeldingen gjelder arbeidet du er sykmeldt fra/i)).not.toBeInTheDocument()
     })
 })

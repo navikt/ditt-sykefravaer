@@ -44,6 +44,8 @@ export function arbeidsSituasjonEnumToText(arbeidssituasjon: ArbeidssituasjonTyp
             return 'arbeidsledig'
         case ArbeidssituasjonType.PERMITTERT:
             return 'permittert'
+        case ArbeidssituasjonType.VERNEPLIKTIG:
+            return 'vernepliktig'
         case ArbeidssituasjonType.ANNET:
             return 'annet'
     }
@@ -65,6 +67,8 @@ export function arbeidssituasjonLabel(arbeidssituasjon: ArbeidssituasjonType): s
             return 'Arbeidsledig'
         case ArbeidssituasjonType.PERMITTERT:
             return 'Permittert'
+        case ArbeidssituasjonType.VERNEPLIKTIG:
+            return 'Vernepliktig'
         case ArbeidssituasjonType.ANNET:
             return 'Annet'
     }
@@ -86,6 +90,8 @@ export function arbeidssituasjonDescription(arbeidssituasjon: ArbeidssituasjonTy
             return 'Du er uten jobb nå - med eller uten dagpenger fra Nav'
         case ArbeidssituasjonType.PERMITTERT:
             return 'Du er midlertidig ute av arbeid, men har fortsatt en arbeidsgiver'
+        case ArbeidssituasjonType.VERNEPLIKTIG:
+            return 'Du er i førstegangstjeneste eller annen tjeneste som vernepliktig. Ikke ansatt.'
         case ArbeidssituasjonType.ANNET:
             return undefined
     }

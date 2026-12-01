@@ -85,6 +85,40 @@ describe('sendSykmeldingMapping', () => {
         })
     })
 
+    it('skal mappe VERNEPLIKTIG uendret', () => {
+        const sykmelding = sykmeldingApen()
+        const mappedResult = mapSendSykmeldingValuesToV3Api(
+            {
+                erOpplysningeneRiktige: YesOrNo.YES,
+                arbeidssituasjon: ArbeidssituasjonType.VERNEPLIKTIG,
+            },
+            sykmelding,
+            brukerinformasjon,
+        )
+
+        expect(mappedResult).toEqual({
+            erOpplysningeneRiktige: {
+                sporsmaltekst: 'Stemmer opplysningene?',
+                svar: 'JA',
+            },
+            arbeidssituasjon: {
+                sporsmaltekst: 'Jeg er sykmeldt som',
+                svar: 'VERNEPLIKTIG',
+            },
+            arbeidsgiverOrgnummer: null,
+            egenmeldingsperioder: null,
+            sykFoerSykmeldingen: null,
+            harBruktEgenmelding: null,
+            harForsikring: null,
+            riktigNarmesteLeder: null,
+            uriktigeOpplysninger: null,
+            harBruktEgenmeldingsdager: null,
+            egenmeldingsdager: null,
+            fisker: null,
+            arbeidsledig: null,
+        })
+    })
+
     it('skal mappe uriktigeOpplysninger riktig', () => {
         const sykmelding = sykmeldingApen()
         const mappedResult = mapSendSykmeldingValuesToV3Api(
