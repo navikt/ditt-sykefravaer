@@ -18,8 +18,9 @@ export function mapToSendSykmeldingValues(values: FormValues): SendSykmeldingVal
         case ArbeidssituasjonType.ARBEIDSLEDIG:
         case ArbeidssituasjonType.PERMITTERT:
             return mapSykmeldingArbiedsledigOrPermittert(values)
+        case ArbeidssituasjonType.VERNEPLIKTIG:
         case ArbeidssituasjonType.ANNET:
-            return mapSykmeldingAnnet(values)
+            return mapSykmeldingVernepliktigOrAnnet(values)
         default:
             throw new Error(`Illegal state: arbeidssituasjon ${values.arbeidssituasjon} is not valid.`)
     }
@@ -139,7 +140,7 @@ function mapSykmeldingArbiedsledigOrPermittert(values: FormValues): SendSykmeldi
     }
 }
 
-function mapSykmeldingAnnet(values: FormValues): SendSykmeldingValues {
+function mapSykmeldingVernepliktigOrAnnet(values: FormValues): SendSykmeldingValues {
     return {
         erOpplysningeneRiktige: values.erOpplysningeneRiktige,
         uriktigeOpplysninger: values.erOpplysningeneRiktige === YesOrNo.NO ? values.uriktigeOpplysninger : undefined,

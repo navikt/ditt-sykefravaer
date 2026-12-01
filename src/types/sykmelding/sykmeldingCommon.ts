@@ -19,6 +19,7 @@ export enum ArbeidssituasjonType {
     JORDBRUKER = 'JORDBRUKER',
     NAERINGSDRIVENDE = 'NAERINGSDRIVENDE',
     PERMITTERT = 'PERMITTERT',
+    VERNEPLIKTIG = 'VERNEPLIKTIG',
 }
 
 export type FomTom = {
