@@ -912,4 +912,67 @@ describe('toSendSykmeldingUtils', () => {
             expect(mapToValues).toEqual(expectValues)
         })
     })
+
+    describe('VERNEPLIKTIG', () => {
+        it('skal mappe sykmelding for vernepliktig med uriktigeOpplysninger', () => {
+            const formValues = {
+                erOpplysningeneRiktige: YesOrNo.NO,
+                uriktigeOpplysninger: [UriktigeOpplysningerType.ANDRE_OPPLYSNINGER],
+                arbeidssituasjon: ArbeidssituasjonType.VERNEPLIKTIG,
+                arbeidsgiverOrgnummer: null,
+                riktigNarmesteLeder: null,
+                sykFoerSykmeldingen: null,
+                harBruktEgenmelding: null,
+                egenmeldingsperioder: null,
+                harForsikring: null,
+                egenmeldingsdager: null,
+                egenmeldingsdagerHitPrevious: null,
+                fisker: {
+                    blad: null,
+                    lottOgHyre: null,
+                },
+                arbeidsledig: null,
+                erSykmeldtFraFlereArbeidsforhold: null,
+            }
+
+            const mapToValues = mapToSendSykmeldingValues(formValues)
+            const expectValues: SendSykmeldingValues = {
+                erOpplysningeneRiktige: YesOrNo.NO,
+                uriktigeOpplysninger: [UriktigeOpplysningerType.ANDRE_OPPLYSNINGER],
+                arbeidssituasjon: ArbeidssituasjonType.VERNEPLIKTIG,
+            }
+
+            expect(mapToValues).toEqual(expectValues)
+        })
+
+        it('skal ikke ta med uriktigeOpplysninger når man svarer ja', () => {
+            const formValues = {
+                erOpplysningeneRiktige: YesOrNo.YES,
+                uriktigeOpplysninger: [UriktigeOpplysningerType.ANDRE_OPPLYSNINGER],
+                arbeidssituasjon: ArbeidssituasjonType.VERNEPLIKTIG,
+                arbeidsgiverOrgnummer: null,
+                riktigNarmesteLeder: null,
+                sykFoerSykmeldingen: null,
+                harBruktEgenmelding: null,
+                egenmeldingsperioder: null,
+                harForsikring: null,
+                egenmeldingsdager: null,
+                egenmeldingsdagerHitPrevious: null,
+                fisker: {
+                    blad: null,
+                    lottOgHyre: null,
+                },
+                arbeidsledig: null,
+                erSykmeldtFraFlereArbeidsforhold: null,
+            }
+
+            const mapToValues = mapToSendSykmeldingValues(formValues)
+            const expectValues: SendSykmeldingValues = {
+                erOpplysningeneRiktige: YesOrNo.YES,
+                arbeidssituasjon: ArbeidssituasjonType.VERNEPLIKTIG,
+            }
+
+            expect(mapToValues).toEqual(expectValues)
+        })
+    })
 })

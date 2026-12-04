@@ -75,6 +75,7 @@ describe('sporsmal', () => {
             expect(arbeidsSituasjonEnumToText(ArbeidssituasjonType.JORDBRUKER)).toBe('jordbruker')
             expect(arbeidsSituasjonEnumToText(ArbeidssituasjonType.ARBEIDSLEDIG)).toBe('arbeidsledig')
             expect(arbeidsSituasjonEnumToText(ArbeidssituasjonType.PERMITTERT)).toBe('permittert')
+            expect(arbeidsSituasjonEnumToText(ArbeidssituasjonType.VERNEPLIKTIG)).toBe('vernepliktig')
             expect(arbeidsSituasjonEnumToText(ArbeidssituasjonType.ANNET)).toBe('annet')
         })
     })
@@ -88,6 +89,7 @@ describe('sporsmal', () => {
             expect(arbeidssituasjonLabel(ArbeidssituasjonType.JORDBRUKER)).toBe('Jordbruker')
             expect(arbeidssituasjonLabel(ArbeidssituasjonType.ARBEIDSLEDIG)).toBe('Arbeidsledig')
             expect(arbeidssituasjonLabel(ArbeidssituasjonType.PERMITTERT)).toBe('Permittert')
+            expect(arbeidssituasjonLabel(ArbeidssituasjonType.VERNEPLIKTIG)).toBe('Vernepliktig')
             expect(arbeidssituasjonLabel(ArbeidssituasjonType.ANNET)).toBe('Annet')
         })
     })
@@ -112,6 +114,9 @@ describe('sporsmal', () => {
             )
             expect(arbeidssituasjonDescription(ArbeidssituasjonType.PERMITTERT)).toBe(
                 'Du er midlertidig ute av arbeid, men har fortsatt en arbeidsgiver',
+            )
+            expect(arbeidssituasjonDescription(ArbeidssituasjonType.VERNEPLIKTIG)).toBe(
+                'Du er i førstegangstjeneste eller annen tjeneste som vernepliktig. Ikke ansatt.',
             )
         })
 

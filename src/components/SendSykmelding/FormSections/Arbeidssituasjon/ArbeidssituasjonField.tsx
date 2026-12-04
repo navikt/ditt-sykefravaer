@@ -20,6 +20,7 @@ const arbeidssituasjonerRekkefolge: ArbeidssituasjonType[] = [
     ArbeidssituasjonType.FRILANSER,
     ArbeidssituasjonType.ARBEIDSLEDIG,
     ArbeidssituasjonType.PERMITTERT,
+    ArbeidssituasjonType.VERNEPLIKTIG,
     ArbeidssituasjonType.ANNET,
 ]
 
@@ -60,10 +61,16 @@ function ArbeidssituasjonField({ harAvventendePeriode }: Props): ReactElement {
                 })}
             </RadioCardGroup>
             {field.value === ArbeidssituasjonType.ANNET && (
-                <Alert variant="info">
+                <Alert variant="info" className="mt-4">
                     Sykmeldingen gjelder arbeidet du er sykmeldt fra. Velg den kategorien som beskriver hvordan du
                     jobber — eller jobbet da du ble sykmeldt. Er du usikker? Se «Finner du ikke din situasjon?» for
                     hjelp.
+                </Alert>
+            )}
+            {field.value === ArbeidssituasjonType.VERNEPLIKTIG && (
+                <Alert variant="info" className="mt-4">
+                    Du kan få utbetalt sykepenger fra og med dagen etter du blir dimittert fra tjenesten. Når du søker
+                    om sykepenger, spør vi om når du ble dimittert.
                 </Alert>
             )}
         </QuestionWrapper>

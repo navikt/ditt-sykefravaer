@@ -32,17 +32,6 @@ function ArbeidssituasjonHelpAccordion(): ReactElement {
                     </BodyLong>
                     <BodyLong spacing>Jobber du ikke, har du i utgangspunktet ikke rett på sykepenger.</BodyLong>
                     <BodyLong>
-                        <strong>Er du vernepliktig?</strong>
-                    </BodyLong>
-                    <BodyLong spacing>
-                        Blir du syk under tjenesten, kan du ha rett til sykepenger — men de starter tidligst dagen etter
-                        at du er dimittert.
-                    </BodyLong>
-                    <BodyLong spacing>
-                        Hadde du jobb før tjenesten og er tilbake i den, velger du <strong>ansatt</strong>. Er du
-                        dimittert og ikke tilbake i jobb ennå, velger du <strong>arbeidsledig</strong>.
-                    </BodyLong>
-                    <BodyLong>
                         <strong>Er du vikar?</strong>
                     </BodyLong>
                     <BodyLong spacing>
