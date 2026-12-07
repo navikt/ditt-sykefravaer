@@ -26,6 +26,7 @@ export enum ArbeidssituasjonType {
     JORDBRUKER = 'JORDBRUKER',
     NAERINGSDRIVENDE = 'NAERINGSDRIVENDE',
     PERMITTERT = 'PERMITTERT',
+    VERNEPLIKTIG = 'VERNEPLIKTIG',
 }
 
 export enum SendSykmeldingBlad {

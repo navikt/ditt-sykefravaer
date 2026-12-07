@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { ArbeidssituasjonType } from '../types/sykmelding/sykmeldingCommon'
 import { TidligereArbeidsgiver } from '../types/sykmelding/tidligereArbeidsgiver'
 
-import { isArbeidstaker, isFrilanserOrNaeringsdrivendeOrJordbruker } from './arbeidssituasjonUtils'
+import { isArbeidstaker, isArbeidsledig, isFrilanserOrNaeringsdrivendeOrJordbruker } from './arbeidssituasjonUtils'
 import { deduplisterteArbeidsgivere } from './arbeidsgiverUtils'
 
 describe('arbeidssituasjonUtils', () => {
@@ -14,6 +14,7 @@ describe('arbeidssituasjonUtils', () => {
 
         it('skal returnere true hvis arbeidssituasjon er noe annet enn ARBEIDSTAKER', () => {
             expect(isArbeidstaker(ArbeidssituasjonType.PERMITTERT)).toBe(false)
+            expect(isArbeidstaker(ArbeidssituasjonType.VERNEPLIKTIG)).toBe(false)
         })
     })
 
@@ -28,6 +29,13 @@ describe('arbeidssituasjonUtils', () => {
             expect(isFrilanserOrNaeringsdrivendeOrJordbruker(ArbeidssituasjonType.ARBEIDSTAKER)).toBe(false)
             expect(isFrilanserOrNaeringsdrivendeOrJordbruker(ArbeidssituasjonType.ANNET)).toBe(false)
             expect(isFrilanserOrNaeringsdrivendeOrJordbruker(ArbeidssituasjonType.FISKER)).toBe(false)
+            expect(isFrilanserOrNaeringsdrivendeOrJordbruker(ArbeidssituasjonType.VERNEPLIKTIG)).toBe(false)
+        })
+    })
+
+    describe('isArbeidsledig', () => {
+        it('skal returnere false hvis arbeidssituasjon er VERNEPLIKTIG', () => {
+            expect(isArbeidsledig(ArbeidssituasjonType.VERNEPLIKTIG)).toBe(false)
         })
     })
 
