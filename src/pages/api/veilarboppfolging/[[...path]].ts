@@ -15,6 +15,8 @@ const handler = beskyttetApi(async (req: NextApiRequest, res: NextApiResponse) =
         hostname: getServerEnv().VEILARBOPPFOLGING_HOST,
         backendClientId: getServerEnv().VEILARBOPPFOLGING_CLIENT_ID,
         https: true,
+        // Hindrer oppslag på andre brukere via f.eks. ?aktorId= eller ?fnr=
+        tillatteQueryParams: ['testperson'],
     })
 })
 
