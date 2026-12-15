@@ -46,8 +46,8 @@ async function parseJsonBody<T>(req: NextApiRequest): Promise<T> {
         req.on('end', () => {
             try {
                 resolve(JSON.parse(data))
-            } catch (e) {
-                logger.error('Failed to parse JSON body:', e)
+            } catch {
+                logger.error('Kunne ikke parse JSON i forespørselen')
                 reject(new Error('Invalid JSON body'))
             }
         })
