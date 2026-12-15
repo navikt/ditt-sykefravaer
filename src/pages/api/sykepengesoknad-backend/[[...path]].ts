@@ -15,6 +15,7 @@ const handler = beskyttetApi(async (req: NextApiRequest, res: NextApiResponse) =
         hostname: 'sykepengesoknad-backend',
         backendClientId: getServerEnv().SYKEPENGESOKNAD_BACKEND_CLIENT_ID,
         https: false,
+        tillatteQueryParams: ['testperson'],
     })
 })
 

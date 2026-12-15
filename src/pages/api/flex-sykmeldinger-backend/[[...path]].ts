@@ -35,6 +35,7 @@ const handler = beskyttetApi(async (req: NextApiRequest, res: NextApiResponse) =
             hostname: 'flex-sykmeldinger-backend',
             backendClientId: getServerEnv().FLEX_SYKMELDINGER_BACKEND_CLIENT_ID,
             https: false,
+            tillatteQueryParams: ['kunApen', 'testperson'],
         })
     }
 })

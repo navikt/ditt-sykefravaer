@@ -52,7 +52,8 @@ Ved nytt backend-endepunkt:
 1. Opprett rute i `src/pages/api/{backend}/[[...path]].api.ts`
 2. Oppdater `tillatteApier`
 3. Behold `beskyttetApi()` + `proxyKallTilBackend()`
-4. Hent fra hook med `useQuery()` + `fetchJsonMedRequestId()`
+4. Sett `tillatteQueryParams` til kun parameterne frontend faktisk sender (påkrevd, `[]` hvis ingen)
+5. Hent fra hook med `useQuery()` + `fetchJsonMedRequestId()`
 
 ## 4) Kodestil
 

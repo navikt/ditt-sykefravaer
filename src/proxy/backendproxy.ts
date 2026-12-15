@@ -14,12 +14,11 @@ interface Opts {
     backendClientId: string
     https: boolean
     backendPathPrefix?: string
-    // Hvis satt, avvises kall med query-parametere som ikke er i listen
-    tillatteQueryParams?: string[]
+    // Kall med query-parametere som ikke er i listen avvises, slik at f.eks. ?fnr= aldri når backend
+    tillatteQueryParams: string[]
 }
 
-export function harKunTillatteQueryParams(path: string, tillatteQueryParams?: string[]): boolean {
-    if (!tillatteQueryParams) return true
+export function harKunTillatteQueryParams(path: string, tillatteQueryParams: string[]): boolean {
     const queryIndex = path.indexOf('?')
     if (queryIndex === -1) return true
     const params = new URLSearchParams(path.slice(queryIndex + 1))

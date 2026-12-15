@@ -15,6 +15,7 @@ const handler = beskyttetApi(async (req: NextApiRequest, res: NextApiResponse) =
         hostname: 'spinnsyn-backend',
         backendClientId: getServerEnv().SPINNSYN_BACKEND_CLIENT_ID,
         https: false,
+        tillatteQueryParams: ['testperson'],
     })
 })
 
