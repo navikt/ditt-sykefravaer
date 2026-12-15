@@ -16,6 +16,7 @@ const handler = beskyttetApi(async (req: NextApiRequest, res: NextApiResponse) =
         backendClientId: getServerEnv().ESYFO_NARMESTELEDER_CLIENT_ID,
         https: false,
         backendPathPrefix: '/internal/api/v1',
+        tillatteQueryParams: ['testperson'],
     })
 })
 

@@ -15,6 +15,7 @@ const handler = beskyttetApi(async (req: NextApiRequest, res: NextApiResponse) =
         hostname: 'flexjar-backend',
         backendClientId: getServerEnv().FLEXJAR_BACKEND_CLIENT_ID,
         https: false,
+        tillatteQueryParams: [],
     })
 })
 

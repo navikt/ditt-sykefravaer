@@ -20,6 +20,7 @@ const handler = beskyttetApi(async (req: NextApiRequest, res: NextApiResponse) =
         hostname: 'ditt-sykefravaer-backend',
         backendClientId: getServerEnv().DITT_SYKEFRAVAER_BACKEND_CLIENT_ID,
         https: false,
+        tillatteQueryParams: ['testperson'],
     })
 })
 
