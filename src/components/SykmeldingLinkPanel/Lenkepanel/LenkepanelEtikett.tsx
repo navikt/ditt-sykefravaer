@@ -1,52 +1,24 @@
-import { ReactElement } from 'react'
-import { Tag } from '@navikt/ds-react'
-
 import { RegelStatus, StatusEvent } from '../../../types/sykmelding/sykmelding'
 
-interface LenkepanelEtikettProps {
-    status: StatusEvent
-    behandlingsutfall: RegelStatus
-}
+type TagUtforming = [farge: 'warning' | 'danger' | 'success' | 'info', tekst: string]
 
-function LenkepanelEtikett({ status, behandlingsutfall }: LenkepanelEtikettProps): ReactElement | null {
-    if (behandlingsutfall === 'INVALID') {
-        if (status === 'APEN' || status === 'BEKREFTET') {
-            return (
-                <Tag data-color="warning" variant="outline" size="small">
-                    <span className="sr-only">, status: </span>Avvist av Nav
-                </Tag>
-            )
-        }
-    }
-
+export default function LenkePanelTag(status: StatusEvent, behandlingsutfall: RegelStatus): TagUtforming | null {
     switch (status) {
+        case 'APEN':
+            return ['warning', 'Avvist av Nav']
         case 'AVBRUTT':
-            return (
-                <Tag data-color="danger" variant="outline" size="small">
-                    <span className="sr-only">, status: </span>Avbrutt av deg
-                </Tag>
-            )
+            return ['danger', 'Avbrutt av deg']
         case 'SENDT':
-            return (
-                <Tag data-color="success" variant="outline" size="small">
-                    <span className="sr-only">, status: </span>Sendt til arbeidsgiver
-                </Tag>
-            )
+            return ['success', 'Sendt til arbeidsgiver']
         case 'UTGATT':
-            return (
-                <Tag data-color="info" variant="outline" size="small">
-                    <span className="sr-only">, status: </span>Utgått
-                </Tag>
-            )
+            return ['info', 'Utgått']
         case 'BEKREFTET':
-            return (
-                <Tag data-color="success" variant="outline" size="small">
-                    <span className="sr-only">, status: </span>Sendt til Nav
-                </Tag>
-            )
+            if (behandlingsutfall === 'INVALID') {
+                return ['warning', 'Avvist av Nav']
+            } else {
+                return ['success', 'Sendt til Nav']
+            }
         default:
             return null
     }
 }
-
-export default LenkepanelEtikett
