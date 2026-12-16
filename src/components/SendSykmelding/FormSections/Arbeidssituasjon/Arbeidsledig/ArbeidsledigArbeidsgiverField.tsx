@@ -34,7 +34,7 @@ function ArbeidsledigArbeidsgiverField({ arbeidsgivere }: Props): ReactElement |
                             data: {
                                 skjemanavn: 'endret arbeidssituasjon',
                                 spørsmål: sporsmal.arbeidsledigFra(arbeidssituasjon),
-                                svar: value,
+                                svar: value === 'ingen' ? 'ikke relevant' : 'valgt',
                             },
                         })
                         field.onChange(value)

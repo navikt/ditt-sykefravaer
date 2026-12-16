@@ -37,15 +37,15 @@ export default function FiskerArbeidsgiverField({ arbeidsgivere }: Props): React
                     id={field.name}
                     legend={sporsmal.arbeidsgiverOrgnummer}
                     onChange={(value: string) => {
+                        const erIkkeOppgitt = value === IKKE_OPPGITT
                         logUmamiEvent({
                             eventName: 'skjema spørsmål besvart',
                             data: {
                                 skjemanavn: 'endret arbeidssituasjon',
                                 spørsmål: sporsmal.arbeidsgiverOrgnummer,
-                                svar: value,
+                                svar: erIkkeOppgitt ? IKKE_OPPGITT : 'valgt',
                             },
                         })
-                        const erIkkeOppgitt = value === IKKE_OPPGITT
                         ikkeOppgittValgtRef.current = erIkkeOppgitt
                         setIkkeOppgittValgt(erIkkeOppgitt)
                         field.onChange(erIkkeOppgitt ? null : value)
