@@ -1,5 +1,5 @@
 import React, { ReactElement } from 'react'
-import { Alert } from '@navikt/ds-react'
+import Alert from '../../../../alert/Alert'
 
 function FlereArbeidsgivereInfo(): ReactElement {
     return (

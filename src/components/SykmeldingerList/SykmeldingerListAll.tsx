@@ -1,5 +1,6 @@
 import React, { ReactElement } from 'react'
-import { Accordion, Alert } from '@navikt/ds-react'
+import { Accordion } from '@navikt/ds-react'
+import Alert from '../alert/Alert'
 import { logger } from '@navikt/next-logger'
 import * as R from 'remeda'
 

@@ -1,6 +1,6 @@
 import { ReactElement, useRef } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Alert } from '@navikt/ds-react'
+import Alert from '../alert/Alert'
 import dynamic from 'next/dynamic'
 
 import { Sykmelding } from '../../types/sykmelding/sykmelding'

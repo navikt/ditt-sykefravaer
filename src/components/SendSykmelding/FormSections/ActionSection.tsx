@@ -1,5 +1,6 @@
 import { ReactElement, useEffect, useRef, useState } from 'react'
-import { Alert, BodyShort, Box, Button, Heading } from '@navikt/ds-react'
+import { BodyShort, Box, Button, Heading } from '@navikt/ds-react'
+import Alert from '../../alert/Alert'
 import { useFormContext } from 'react-hook-form'
 import { XMarkIcon } from '@navikt/aksel-icons'
 import { UseMutationResult } from '@tanstack/react-query'

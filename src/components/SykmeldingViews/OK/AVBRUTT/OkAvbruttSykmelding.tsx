@@ -1,5 +1,6 @@
 import { ReactElement } from 'react'
-import { Alert, Box, Button, Detail, Heading } from '@navikt/ds-react'
+import { Box, Button, Detail, Heading } from '@navikt/ds-react'
+import Alert from '../../../alert/Alert'
 import { PencilWritingIcon } from '@navikt/aksel-icons'
 
 import { Sykmelding } from '../../../../types/sykmelding/sykmelding'

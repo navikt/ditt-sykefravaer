@@ -1,5 +1,6 @@
 import { ReactElement } from 'react'
-import { Alert, Detail, Heading } from '@navikt/ds-react'
+import { Detail, Heading } from '@navikt/ds-react'
+import Alert from '../../../alert/Alert'
 
 import { Sykmelding } from '../../../../types/sykmelding/sykmelding'
 import { toReadableDate } from '../../../../utils/dateUtils'

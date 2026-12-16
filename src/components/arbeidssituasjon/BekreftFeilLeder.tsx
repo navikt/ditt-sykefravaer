@@ -1,4 +1,5 @@
-import { Alert, BodyLong, Button, Modal } from '@navikt/ds-react'
+import { BodyLong, Button, Modal } from '@navikt/ds-react'
+import Alert from '../alert/Alert'
 import React from 'react'
 
 import useAvkreftNarmesteLeder from '../../hooks/useAvkreftNarmesteLeder'

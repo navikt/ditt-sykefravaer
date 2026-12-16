@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import React, { Fragment, PropsWithChildren, ReactElement } from 'react'
-import { Alert, BodyShort, Box, GuidePanel, Heading, Link as DsLink, Skeleton } from '@navikt/ds-react'
+import { BodyShort, Box, GuidePanel, Heading, Link as DsLink, Skeleton } from '@navikt/ds-react'
+import Alert from '../../../components/alert/Alert'
 import { logger } from '@navikt/next-logger'
 import { useRouter } from 'next/router'
 import Link from 'next/link'

@@ -1,6 +1,6 @@
 import { ReactElement } from 'react'
 import { useController } from 'react-hook-form'
-import { Alert } from '@navikt/ds-react'
+import Alert from '../../../alert/Alert'
 import { RadioCard, RadioCardGroup } from '@navikt/ds-react/PREVIEW'
 
 import { ArbeidssituasjonType } from '../../../../types/sykmelding/sykmeldingCommon'

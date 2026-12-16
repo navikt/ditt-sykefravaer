@@ -1,6 +1,7 @@
 import React, { ReactElement } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert, Skeleton } from '@navikt/ds-react'
+import { Skeleton } from '@navikt/ds-react'
+import Alert from '../../../../../alert/Alert'
 
 import { Sykmelding } from '../../../../../../types/sykmelding/sykmelding'
 import HarBruktEgenmeldingsPerioderField from '../../Frilanser/HarBruktEgenmeldingsPerioderField'

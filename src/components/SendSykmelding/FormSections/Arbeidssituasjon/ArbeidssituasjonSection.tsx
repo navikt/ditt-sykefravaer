@@ -1,6 +1,7 @@
 import React, { ReactElement, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert, BodyShort, Heading, Link as DsLink } from '@navikt/ds-react'
+import { BodyShort, Heading, Link as DsLink } from '@navikt/ds-react'
+import Alert from '../../../alert/Alert'
 
 import { Periodetype, Sykmelding } from '../../../../types/sykmelding/sykmelding'
 import { arbeidssituasjonDependentFields, useShouldArbeidssituasjonShow } from '../shared/sykmeldingUtils'

@@ -1,4 +1,5 @@
-import { Alert, Button, ErrorMessage } from '@navikt/ds-react'
+import { Button, ErrorMessage } from '@navikt/ds-react'
+import Alert from '../../alert/Alert'
 import { useController, useFormContext } from 'react-hook-form'
 import { isAfter, isSameDay } from 'date-fns'
 import { ReactElement, useEffect, useLayoutEffect } from 'react'

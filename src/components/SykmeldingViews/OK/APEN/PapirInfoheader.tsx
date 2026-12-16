@@ -1,5 +1,6 @@
 import React, { ReactElement, useState } from 'react'
-import { Alert, BodyLong, Button, Heading, Radio, RadioGroup } from '@navikt/ds-react'
+import { BodyLong, Button, Heading, Radio, RadioGroup } from '@navikt/ds-react'
+import Alert from '../../../alert/Alert'
 
 import useGetSykmeldingIdParam from '../../../../hooks/useGetSykmeldingIdParam'
 import { logUmamiEvent } from '../../../umami/umami'

@@ -8,13 +8,9 @@ test.describe('Tester inntektsmelding', () => {
         await page.goto('/syk/sykefravaer?testperson=venter-pa-inntektsmelding')
 
         const oppgaver = page.getByTestId('oppgaver')
-        const navdsAlert = oppgaver.locator('.aksel-alert')
-        await expect(navdsAlert).toHaveCount(1)
-
         const alertText = 'Status i saken din om sykepenger: Vi venter på inntektsmelding fra Flex AS.'
-        await expect(navdsAlert).toContainText(alertText)
-
-        await navdsAlert.locator('a').click()
+        await expect(oppgaver.getByText(alertText)).toHaveCount(1)
+        await oppgaver.getByRole('link', { name: alertText }).click()
 
         await expect(page).toHaveURL('/syk/sykefravaer/inntektsmelding')
 
@@ -34,13 +30,11 @@ test.describe('Tester inntektsmelding', () => {
         await page.goto('/syk/sykefravaer?testperson=mottatt-inntektsmelding')
 
         const oppgaver = page.getByTestId('oppgaver')
-        const navdsAlert = oppgaver.locator('.aksel-alert')
-        await expect(navdsAlert).toHaveCount(1)
         const alertText =
             'Vi har mottatt inntektsmeldingen fra Posten Norge AS for sykefraværet som startet 15. mars 2022.'
-        await expect(navdsAlert).toContainText(alertText)
+        await expect(oppgaver.getByText(alertText)).toHaveCount(1)
 
-        const closeButton = oppgaver.locator('.aksel-alert .aksel-button')
+        const closeButton = oppgaver.getByRole('button', { name: 'Lukk varsel' })
         await closeButton.click()
 
         await expect(oppgaver).toBeHidden()

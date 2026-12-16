@@ -1,5 +1,6 @@
 import { ReactElement } from 'react'
-import { Alert, BodyShort, Detail } from '@navikt/ds-react'
+import { BodyShort, Detail } from '@navikt/ds-react'
+import Alert from '../alert/Alert'
 
 import { Behandlingsutfall, SykmeldingStatus } from '../../types/sykmelding/sykmelding'
 import { toReadableDate } from '../../utils/dateUtils'

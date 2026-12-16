@@ -1,5 +1,5 @@
 import { ReactElement } from 'react'
-import { Alert } from '@navikt/ds-react'
+import Alert from '../../alert/Alert'
 
 import { isV3 } from '../../../utils/sykmeldingUtils'
 import { getSykmeldingperioderSorted } from '../../../utils/periodeUtils'

@@ -1,5 +1,6 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { Alert, BodyShort, Button, Label, Textarea } from '@navikt/ds-react'
+import { BodyShort, Button, Label, Textarea } from '@navikt/ds-react'
+import Alert from '../alert/Alert'
 import { MagnifyingGlassIcon } from '@navikt/aksel-icons'
 
 import { cn } from '../../utils/tw-utils'

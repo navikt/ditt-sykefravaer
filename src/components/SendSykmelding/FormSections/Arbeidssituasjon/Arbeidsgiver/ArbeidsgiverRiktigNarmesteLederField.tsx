@@ -1,6 +1,7 @@
 import { ReactElement } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert, BodyLong, ReadMore } from '@navikt/ds-react'
+import { BodyLong, ReadMore } from '@navikt/ds-react'
+import Alert from '../../../../alert/Alert'
 
 import { YesOrNo } from '../../../../../types/sykmelding/sykmeldingCommon'
 import { QuestionWrapper } from '../../../../FormComponents/FormStructure'

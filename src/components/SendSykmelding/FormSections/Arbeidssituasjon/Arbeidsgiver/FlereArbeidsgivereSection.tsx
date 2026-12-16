@@ -1,5 +1,6 @@
 import React, { ReactElement } from 'react'
-import { Alert, BodyShort, Heading, Link as DsLink } from '@navikt/ds-react'
+import { BodyShort, Heading, Link as DsLink } from '@navikt/ds-react'
+import Alert from '../../../../alert/Alert'
 import { useFormContext } from 'react-hook-form'
 
 import { Sykmelding } from '../../../../../types/sykmelding/sykmelding'

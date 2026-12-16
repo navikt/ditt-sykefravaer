@@ -1,5 +1,6 @@
 import { ReactElement } from 'react'
-import { Alert, BodyShort, Button, Heading, Link, Skeleton } from '@navikt/ds-react'
+import { BodyShort, Button, Heading, Link, Skeleton } from '@navikt/ds-react'
+import Alert from '../alert/Alert'
 import { isAfter } from 'date-fns'
 
 import useHarSoknad from '../../hooks/sykmelding/useHarSoknad'

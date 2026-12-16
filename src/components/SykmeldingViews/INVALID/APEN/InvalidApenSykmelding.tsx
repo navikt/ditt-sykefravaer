@@ -1,4 +1,5 @@
-import { Alert, Button, ConfirmationPanel } from '@navikt/ds-react'
+import { Button, ConfirmationPanel } from '@navikt/ds-react'
+import Alert from '../../../alert/Alert'
 import { useController, useForm } from 'react-hook-form'
 import { ReactElement } from 'react'
 

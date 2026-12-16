@@ -1,4 +1,4 @@
-import { Alert, BodyShort, Detail, Link as Lenke, Skeleton } from '@navikt/ds-react'
+import { BodyShort, Detail, Link as Lenke, Skeleton } from '@navikt/ds-react'
 import React, { useEffect, useState } from 'react'
 
 import useMeldinger from '../../hooks/useMeldinger'
@@ -8,6 +8,7 @@ import { basePath, sykepengesoknadUrl } from '../../utils/environment'
 import { tekst } from '../../utils/tekster'
 import { logEvent } from '../umami/umami'
 import { fetchMedRequestId } from '../../utils/fetch'
+import Alert from '../alert/Alert'
 
 import { skapMeldinger } from './meldinger'
 import { Oppgave } from './oppgaveTyper'

@@ -8,14 +8,11 @@ test.describe('Tester forelagt inntekt fra a-ordningen', () => {
         await page.goto('/syk/sykefravaer?testperson=forelagt-fra-a-ordningen')
 
         const oppgaver = page.getByTestId('oppgaver')
-        const navdsAlert = oppgaver.locator('.aksel-alert')
-        await expect(navdsAlert).toHaveCount(1)
-
         const alertText =
             'Vi har hentet opplysninger om inntekten din fra a-ordningen for sykefraværet. Vi trenger at du sjekker om de stemmer.'
-
-        await expect(navdsAlert).toContainText(alertText)
-        await navdsAlert.click()
+        const alert = oppgaver.getByText(alertText)
+        await expect(alert).toHaveCount(1)
+        await alert.click()
 
         await harSynligOverskrift(page, 'Sjekk at opplysningene om inntekten din stemmer', 1)
         await expect(page).toHaveURL('/syk/sykefravaer/beskjed/123456y7?testperson=forelagt-fra-a-ordningen')
@@ -48,14 +45,11 @@ test.describe('Tester forelagt inntekt fra a-ordningen', () => {
         await page.goto('/syk/sykefravaer?testperson=forelagt-fra-a-ordningen-en-maned')
 
         const oppgaver = page.getByTestId('oppgaver')
-        const navdsAlert = oppgaver.locator('.aksel-alert')
-        await expect(navdsAlert).toHaveCount(1)
-
         const alertText =
             'Vi har hentet opplysninger om inntekten din fra a-ordningen for sykefraværet. Vi trenger at du sjekker om de stemmer.'
-
-        await expect(navdsAlert).toContainText(alertText)
-        await navdsAlert.click()
+        const alert = oppgaver.getByText(alertText)
+        await expect(alert).toHaveCount(1)
+        await alert.click()
 
         await expect(page).toHaveURL('/syk/sykefravaer/beskjed/123456y8?testperson=forelagt-fra-a-ordningen-en-maned')
 
@@ -73,14 +67,11 @@ test.describe('Tester forelagt inntekt fra a-ordningen', () => {
         await page.goto('/syk/sykefravaer?testperson=forelagt-fra-a-ordningen-ingen')
 
         const oppgaver = page.getByTestId('oppgaver')
-        const navdsAlert = oppgaver.locator('.aksel-alert')
-        await expect(navdsAlert).toHaveCount(1)
-
         const alertText =
             'Vi har hentet opplysninger om inntekten din fra a-ordningen for sykefraværet. Vi trenger at du sjekker om de stemmer.'
-
-        await expect(navdsAlert).toContainText(alertText)
-        await navdsAlert.click()
+        const alert = oppgaver.getByText(alertText)
+        await expect(alert).toHaveCount(1)
+        await alert.click()
 
         await expect(page).toHaveURL('/syk/sykefravaer/beskjed/123456y9?testperson=forelagt-fra-a-ordningen-ingen')
 

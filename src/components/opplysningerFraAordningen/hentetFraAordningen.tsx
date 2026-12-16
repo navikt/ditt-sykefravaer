@@ -1,4 +1,5 @@
-import { Alert, BodyLong, BodyShort, Box, Button, Heading, ReadMore } from '@navikt/ds-react'
+import { BodyLong, BodyShort, Box, Button, Heading, ReadMore } from '@navikt/ds-react'
+import Alert from '../alert/Alert'
 import { ExternalLinkIcon } from '@navikt/aksel-icons'
 import React from 'react'
 
