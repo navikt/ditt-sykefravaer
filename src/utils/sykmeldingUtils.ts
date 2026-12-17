@@ -38,15 +38,14 @@ export function isSendtSykmelding(sykmelding: Sykmelding): boolean {
  * Used for displaying the title.
  * @return {string}
  */
-export function getSykmeldingTitle(
-    sykmelding: Sykmelding | undefined,
-): 'Sykmelding' | 'Papirsykmelding' | 'Egenmelding' | 'Utenlandsk sykmelding' {
-    if (sykmelding && isUtenlandsk(sykmelding)) {
-        return 'Utenlandsk sykmelding'
-    } else if (sykmelding?.papirsykmelding) {
-        return 'Papirsykmelding'
-    } else if (sykmelding?.egenmeldt) {
-        return 'Egenmelding'
+export function getSykmeldingTitle(sykmelding: Sykmelding | undefined): string {
+    if (sykmelding) {
+        const sykmeldingPeriode = getReadableSykmeldingLength(sykmelding)
+
+        if (isUtenlandsk(sykmelding)) return 'Utenlandsk sykmelding, ' + sykmeldingPeriode
+        if (sykmelding?.papirsykmelding) return 'Papirsykmelding, ' + sykmeldingPeriode
+        if (sykmelding?.egenmeldt) return 'Egenmelding, ' + sykmeldingPeriode
+        return 'Sykmelding, ' + sykmeldingPeriode
     }
     return 'Sykmelding'
 }

@@ -1,12 +1,12 @@
 import { ReactElement } from 'react'
-import { BodyShort, LinkCard, Box, Tag, List } from '@navikt/ds-react'
+import { LinkCard, Box, Tag, List } from '@navikt/ds-react'
+import { StethoscopeIcon } from '@navikt/aksel-icons'
+import Link from 'next/link'
 
-import { getReadableSykmeldingLength, getSykmeldingTitle } from '../../../utils/sykmeldingUtils'
+import { getSykmeldingTitle } from '../../../utils/sykmeldingUtils'
 import { getDescription } from '../../../utils/periodeUtils'
 import { Sykmelding } from '../../../types/sykmelding/sykmelding'
-
-import LenkePanelTag from './LenkepanelEtikett'
-import LenkepanelIcon from './LenkepanelIcon'
+import LenkePanelTag from './LenkePanelTag'
 
 interface LenkepanelProps {
     sykmelding: Sykmelding
@@ -14,15 +14,13 @@ interface LenkepanelProps {
 }
 
 export default function Lenkepanel({ sykmelding, nySykmelding }: LenkepanelProps): ReactElement {
-    const { status, behandlingsutfallStatus, arbeidsgiverNavn, id, papirsykmelding } = {
+    const { status, behandlingsutfallStatus, arbeidsgiverNavn, id } = {
         status: sykmelding.sykmeldingStatus.statusEvent,
         behandlingsutfallStatus: sykmelding.behandlingsutfall.status,
         arbeidsgiverNavn: sykmelding.sykmeldingStatus.arbeidsgiver?.orgNavn ?? '',
         id: sykmelding.id,
-        papirsykmelding: sykmelding.papirsykmelding ?? false,
     }
-    const sykmeldingPeriod: string = getReadableSykmeldingLength(sykmelding)
-    const [tagFarge, tagTekst] = LenkePanelTag(status, behandlingsutfallStatus) ?? []
+    const [tagFarge, tagTekst] = LenkePanelTag(status, behandlingsutfallStatus) ?? [undefined, undefined]
 
     return (
         <LinkCard
@@ -31,14 +29,15 @@ export default function Lenkepanel({ sykmelding, nySykmelding }: LenkepanelProps
         >
             <Box asChild borderRadius="12" padding="space-8">
                 <LinkCard.Icon>
-                    <LenkepanelIcon behandlingsutfall={behandlingsutfallStatus} isPaper={papirsykmelding} />
+                    <StethoscopeIcon title="a11y-title" fontSize="2.5rem" />
                 </LinkCard.Icon>
             </Box>
             <LinkCard.Title as={'h3'}>
-                <LinkCard.Anchor href={`/sykmeldinger/${id}`}>{getSykmeldingTitle(sykmelding)}</LinkCard.Anchor>
+                <LinkCard.Anchor asChild>
+                    <Link href={`/sykmeldinger/${id}`}>{getSykmeldingTitle(sykmelding)}</Link>
+                </LinkCard.Anchor>
             </LinkCard.Title>
             <LinkCard.Description>
-                <BodyShort>{sykmeldingPeriod}</BodyShort>
                 <List as={'ul'}>
                     {sykmelding.sykmeldingsperioder.map((periode, index) => (
                         <List.Item key={index}>{getDescription(periode, arbeidsgiverNavn)}</List.Item>
