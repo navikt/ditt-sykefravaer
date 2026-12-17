@@ -1,5 +1,5 @@
 import { ReactElement } from 'react'
-import { LinkCard, Box, Tag, List } from '@navikt/ds-react'
+import { LinkCard, Box, Tag, List, BodyShort } from '@navikt/ds-react'
 import { StethoscopeIcon } from '@navikt/aksel-icons'
 import Link from 'next/link'
 
@@ -38,11 +38,15 @@ export default function Lenkepanel({ sykmelding, nySykmelding }: LenkepanelProps
                 </LinkCard.Anchor>
             </LinkCard.Title>
             <LinkCard.Description>
-                <List as={'ul'}>
-                    {sykmelding.sykmeldingsperioder.map((periode, index) => (
-                        <List.Item key={index}>{getDescription(periode, arbeidsgiverNavn)}</List.Item>
-                    ))}
-                </List>
+                {sykmelding.sykmeldingsperioder.length === 1 ? (
+                    <BodyShort>{getDescription(sykmelding.sykmeldingsperioder[0], arbeidsgiverNavn)}</BodyShort>
+                ) : (
+                    <List as={'ul'}>
+                        {sykmelding.sykmeldingsperioder.map((periode, index) => (
+                            <List.Item key={index}>{getDescription(periode, arbeidsgiverNavn)}</List.Item>
+                        ))}
+                    </List>
+                )}
             </LinkCard.Description>
             {tagFarge && !nySykmelding && (
                 <LinkCard.Footer>
