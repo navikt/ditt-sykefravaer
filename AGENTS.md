@@ -35,10 +35,23 @@ Kjør i rekkefølge via `execute_run_configuration`:
 
 ### Playwright-mønstre
 
+- Ved bruk av Playwright MCP: start dev-serveren med `dev-ingen-dekorator`, ikke `dev`. Dekoratøren lager støy i DOM og tastaturrekkefølgen.
+- Se `AGENTS-a11ied.md` for virtuell skjermlesertesting og oppslag i WCAG og ARIA i cplt.
 - Naviger direkte til vedtak med `?testperson=X&id=Y` i URL — unngår `trykkPaVedtakMedId` og `beforeEach`
 - Én test per `describe` er normen — slå sammen assertions som krever samme interaksjon
 - Selektorer: bruk `getByRole('button', ...)` fremfor `getByText(...)` når det finnes flere treff
 - `playwright/utils/` - hjelpefunksjoner for E2E-testing
+
+### WCAG-status
+
+Når endringen påvirker semantikk, tastatur eller fokus, skjermleser, kontrast, zoom/reflow, skjema, bilder eller annen UU, oppdater `wcag-status.md`.
+
+- Velg riktig del av dokumentet: `Ditt sykefravær` eller `Sykmelding`.
+- Søk etter det konkrete WCAG-kriteriet og les bare den raden, tabellhodet, statusforklaringen og endringsloggen. Last ikke begge tabellene eller hele filen som standardkontekst.
+- Oppdater `Vurdering`, beskrivelse og endringslogg når det finnes kodeendring eller testresultat som dokumenterer statusen.
+- I beskrivelsen til et kriterium: skriv bare nåværende forhold og konsekvens for brukeren. Ikke oppgi testverktøy, testmetode, måleverdier eller hvordan du sjekket forholdet.
+- La beskrivelsen stå tom når `Vurdering` er `Oppfylt`.
+- Når vurderingen endres, oppdater også UU-rapporten i `uurapport.ansatt.nav.no` i samme arbeidsoppgave.
 
 ## 3) Prosjektstruktur
 
@@ -102,4 +115,5 @@ Opprett PR via GitHub MCP (`create_pull_request`) eller `gh pr create --fill`.
 
 - [ ] Endringen følger eksisterende mønster i berørte filer
 - [ ] Tester er oppdatert der domenelogikk er endret
+- [ ] Berørte WCAG-kriterier er oppdatert i `wcag-status.md`
 - [ ] Format, enhetstester, E2E-tester og bygg er grønn (se «Før commit» i seksjon 1)
