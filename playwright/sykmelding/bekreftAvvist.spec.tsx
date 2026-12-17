@@ -8,12 +8,7 @@ import { test, expect } from '../utils/fixtures'
 test.describe('Bekreft avvist sykmelding som lest', () => {
     test('burde vise begrunnelse for avvist sykmelding', async ({ page }) => {
         await gotoScenario('avvist')(page)
-
-        await page
-            .getByRole('region', { name: /Nye sykmeldinger/i })
-            .getByRole('link', { name: /100% sykmeldt/ })
-            .click()
-
+        await navigateToFirstSykmelding('nye', '100%')(page)
         await expect(page.getByText(/Du trenger en ny sykmelding/)).toBeVisible()
     })
 
@@ -25,15 +20,9 @@ test.describe('Bekreft avvist sykmelding som lest', () => {
 
         test('burde vise feilmelding når man prøver å sende inn uten å huke av i sjekkboksen', async ({ page }) => {
             await gotoScenario('avvist')(page)
-
-            await page
-                .getByRole('region', { name: /Nye sykmeldinger/i })
-                .getByRole('link', { name: /100% sykmeldt/ })
-                .click()
-
+            await navigateToFirstSykmelding('nye', '100%')(page)
             await expect(page.getByText(/Du trenger en ny sykmelding/)).toBeVisible()
             await page.getByRole('button', { name: 'Bekreft' }).click()
-
             await expect(
                 page.getByRole('checkbox', {
                     name: 'Jeg bekrefter at jeg har lest at sykmeldingen er avvist',
@@ -44,12 +33,7 @@ test.describe('Bekreft avvist sykmelding som lest', () => {
         test('skal fjerne feilmelding etter at man klikker på avkrysningsboksen', async ({ page }) => {
             await gotoScenario('avvist')(page)
             await gotoScenario('avvist')(page)
-
-            await page
-                .getByRole('region', { name: /Nye sykmeldinger/i })
-                .getByRole('link', { name: /100% sykmeldt/ })
-                .click()
-
+            await navigateToFirstSykmelding('nye', '100%')(page)
             await page.getByRole('button', { name: 'Bekreft' }).click()
             await expect(
                 page.getByRole('checkbox', { name: 'Jeg bekrefter at jeg har lest at sykmeldingen er avvist' }),

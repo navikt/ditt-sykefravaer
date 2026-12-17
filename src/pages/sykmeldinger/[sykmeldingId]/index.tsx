@@ -224,7 +224,7 @@ function SykmeldingerWrapper({ sykmelding, children }: PropsWithChildren<{ sykme
                             sykmelding.sykmeldingStatus.statusEvent === StatusEvent.SENDT ||
                             sykmelding.sykmeldingStatus.statusEvent === StatusEvent.BEKREFTET
                                 ? getSentSykmeldingTitle(sykmelding)
-                                : getSykmeldingTitle(sykmelding)
+                                : getSykmeldingTitle(sykmelding, false)
                         }
                         subTitle={getReadableSykmeldingLength(sykmelding)}
                     />
