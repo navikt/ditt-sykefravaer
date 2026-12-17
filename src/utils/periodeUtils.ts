@@ -113,11 +113,11 @@ export function getDescription(
 
     switch (period.type) {
         case Periodetype.AKTIVITET_IKKE_MULIG:
-            return `100% sykmeldt${arbeidsgiverNavn ? ` fra ${arbeidsgiverNavn}` : ''} i ${periodLength} dag${
+            return `100 % sykmeldt${arbeidsgiverNavn ? ` fra ${arbeidsgiverNavn}` : ''} i ${periodLength} dag${
                 periodLength > 1 ? 'er' : ''
             }`
         case Periodetype.GRADERT:
-            return `${period.gradert?.grad}% sykmeldt${
+            return `${period.gradert?.grad} % sykmeldt${
                 arbeidsgiverNavn ? ` fra ${arbeidsgiverNavn}` : ''
             } i ${periodLength} dag${periodLength > 1 ? 'er' : ''}`
         case Periodetype.BEHANDLINGSDAGER:
