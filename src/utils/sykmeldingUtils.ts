@@ -42,10 +42,10 @@ export function getSykmeldingTitle(sykmelding: Sykmelding | undefined): string {
     if (sykmelding) {
         const sykmeldingPeriode = getReadableSykmeldingLength(sykmelding)
 
-        if (isUtenlandsk(sykmelding)) return 'Utenlandsk sykmelding, ' + sykmeldingPeriode
-        if (sykmelding?.papirsykmelding) return 'Papirsykmelding, ' + sykmeldingPeriode
-        if (sykmelding?.egenmeldt) return 'Egenmelding, ' + sykmeldingPeriode
-        return 'Sykmelding, ' + sykmeldingPeriode
+        if (isUtenlandsk(sykmelding)) return 'Utenlandsk sykmelding for ' + sykmeldingPeriode
+        if (sykmelding?.papirsykmelding) return 'Papirsykmelding for ' + sykmeldingPeriode
+        if (sykmelding?.egenmeldt) return 'Egenmelding for ' + sykmeldingPeriode
+        return 'Sykmelding for ' + sykmeldingPeriode
     }
     return 'Sykmelding'
 }
