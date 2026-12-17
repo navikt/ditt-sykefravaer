@@ -33,6 +33,7 @@ function SykmeldingkvitteringPage(): ReactElement {
 
     const arbeidssituasjonSvar = { arbeidssituasjon: data?.sykmeldingStatus.brukerSvar?.arbeidssituasjon.svar }
     const visVentetidInfo = useVisVentetidInfo(sykmeldingId, arbeidssituasjonSvar.arbeidssituasjon)
+    const isVernepliktig = arbeidssituasjonSvar.arbeidssituasjon == 'VERNEPLIKTIG'
 
     if (isPending) {
         return (
@@ -126,7 +127,7 @@ function SykmeldingkvitteringPage(): ReactElement {
             <Box marginBlock="space-32 space-0">
                 <HintToNextOlderSykmelding />
             </Box>
-            {flexjarToggle.enabled && (
+            {(flexjarToggle.enabled || isVernepliktig) && (
                 <Flexjar feedbackId="sykmelding-kvittering" feedbackProps={arbeidssituasjonSvar} />
             )}
         </KvitteringWrapper>
