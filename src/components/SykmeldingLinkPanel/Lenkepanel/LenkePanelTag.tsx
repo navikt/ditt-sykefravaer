@@ -4,20 +4,16 @@ type TagUtforming = [farge: 'warning' | 'danger' | 'success' | 'info', tekst: st
 
 export default function LenkePanelTag(status: StatusEvent, behandlingsutfall: RegelStatus): TagUtforming | null {
     switch (status) {
-        case 'APEN':
-            return ['warning', 'Avvist av Nav']
         case 'AVBRUTT':
             return ['danger', 'Avbrutt av deg']
         case 'SENDT':
             return ['success', 'Sendt til arbeidsgiver']
         case 'UTGATT':
             return ['info', 'Utgått']
+        case 'APEN':
+            return behandlingsutfall === 'INVALID' ? ['warning', 'Avvist av Nav'] : null
         case 'BEKREFTET':
-            if (behandlingsutfall === 'INVALID') {
-                return ['warning', 'Avvist av Nav']
-            } else {
-                return ['success', 'Sendt til Nav']
-            }
+            return behandlingsutfall === 'INVALID' ? ['warning', 'Avvist av Nav'] : ['success', 'Sendt til Nav']
         default:
             return null
     }
