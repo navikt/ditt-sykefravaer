@@ -1,5 +1,5 @@
 import { nyeSykmeldinger } from '../../src/data/mock/mock-db/scenarios/grunnleggende'
-import { getSykmeldingTitle } from '../../src/utils/sykmeldingUtils'
+import { toReadableDatePeriod } from '../../src/utils/dateUtils'
 
 import { gotoScenario } from '../utils/user-actions'
 import { test, expect } from '../utils/fixtures'
@@ -36,10 +36,15 @@ test.describe('Sykmeldinger landingsside', () => {
         await gotoScenario('nyeSykmeldinger')(page)
 
         const seksjon = page.getByRole('region', { name: 'Nye sykmeldinger' })
+        const [eldstePeriode] = eldste.sykmeldingsperioder
+        const [mellomstePeriode] = mellomste.sykmeldingsperioder
+        const [nyestePeriode] = nyeste.sykmeldingsperioder
 
-        await expect(seksjon.getByRole('link')).toHaveText(
-            [eldste, mellomste, nyeste].map((sykmelding) => getSykmeldingTitle(sykmelding)),
-        )
+        await expect(seksjon.getByRole('link')).toHaveText([
+            `Papirsykmelding for ${toReadableDatePeriod(eldstePeriode.fom, eldstePeriode.tom)}`,
+            `Sykmelding for ${toReadableDatePeriod(mellomstePeriode.fom, mellomstePeriode.tom)}`,
+            `Sykmelding for ${toReadableDatePeriod(nyestePeriode.fom, nyestePeriode.tom)}`,
+        ])
     })
 
     test('skal vise under behandling i egen seksjon', async ({ page }) => {
@@ -49,7 +54,7 @@ test.describe('Sykmeldinger landingsside', () => {
         const sykmeldingerList = behandlingSection.locator('a')
 
         await expect(sykmeldingerList).toHaveCount(1)
-        await expect(sykmeldingerList.nth(0)).toHaveText(/Sendt til arbeidsgiver/)
+        await expect(sykmeldingerList.nth(0)).toHaveText('Sykmelding for 8.-15. januar 2026')
     })
 
     test('skal vise nye og tidligere sykmeldinger', async ({ page }) => {
@@ -75,6 +80,6 @@ test.describe('Sykmeldinger landingsside', () => {
         await gotoScenario('avvistData')(page)
 
         const newSection = page.getByRole('region', { name: 'Nye sykmeldinger' })
-        await expect(newSection.getByRole('link', { name: /Avvist av Nav/ })).toBeVisible()
+        await expect(newSection.getByText('Avvist av Nav', { exact: true })).toBeVisible()
     })
 })
