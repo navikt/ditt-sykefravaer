@@ -44,11 +44,11 @@ export function toReadableDatePeriod(fom: string | Date, tom: string | Date): st
     if (isSameDay(fom, tom)) {
         return toReadableDate(fom)
     } else if (isSameMonth(fom, tom)) {
-        return `${getDate(toOsloDate(fom))}. - ${toReadableDate(tom)}`
+        return `${getDate(toOsloDate(fom))}.-${toReadableDate(tom)}`
     } else if (isSameYear(fom, tom)) {
-        return `${toReadableDateNoYear(fom)} - ${toReadableDate(tom)}`
+        return `${toReadableDateNoYear(fom)}-${toReadableDate(tom)}`
     } else {
-        return `${toReadableDate(fom)} - ${toReadableDate(tom)}`
+        return `${toReadableDate(fom)}-${toReadableDate(tom)}`
     }
 }
 export function diffInDays(fom: string, tom: string): number {

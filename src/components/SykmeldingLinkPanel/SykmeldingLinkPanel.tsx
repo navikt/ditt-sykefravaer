@@ -1,5 +1,5 @@
 import { PropsWithChildren, ReactElement, useMemo, useState } from 'react'
-import { BodyShort, Heading, Select } from '@navikt/ds-react'
+import { BodyShort, Heading, List, Select } from '@navikt/ds-react'
 
 import { sortSykmeldingerByArbeidsgiver, sykmeldingByDateAsc } from '../../utils/sykmeldingSortUtils'
 import { Sykmelding } from '../../types/sykmelding/sykmelding'
@@ -19,7 +19,7 @@ interface LenkepanelContainerProps extends PropsWithChildren {
     defaultSortBy?: SortBy
 }
 
-function SykmeldingLinkPanel({
+export default function SykmeldingLinkPanel({
     sykmeldinger,
     type,
     title,
@@ -44,6 +44,8 @@ function SykmeldingLinkPanel({
         }
     }
 
+    const fjernListUtforming = '[&>ol]:list-none [&>ol]:pl-0 [&>ol>li]:pl-0'
+
     return (
         <section aria-labelledby={type} className={styles.lenkepanelContainer}>
             <header className={styles.lenkepanelContainerHeader}>
@@ -61,22 +63,20 @@ function SykmeldingLinkPanel({
                     </Select>
                 )}
             </header>
-            <ol className={styles.lenkepanelContainerSykmeldinger}>
+            <List as={'ol'} className={fjernListUtforming}>
                 {sortBy === SortBy.DATE &&
                     sykmeldingerSortedByDate.map((sykmelding, index) => (
-                        <li key={index}>
-                            <Lenkepanel sykmelding={sykmelding} notifying={type === 'NYE_SYKMELDINGER'} />
-                        </li>
+                        <List.Item key={index}>
+                            <Lenkepanel sykmelding={sykmelding} nySykmelding={type === 'NYE_SYKMELDINGER'} />
+                        </List.Item>
                     ))}
                 {sortBy === SortBy.ARBEIDSGIVER &&
                     sykmeldingerSortedByArbeidsgiver.map((sykmelding, index) => (
-                        <li key={index}>
-                            <Lenkepanel sykmelding={sykmelding} notifying={type === 'NYE_SYKMELDINGER'} />
-                        </li>
+                        <List.Item key={index}>
+                            <Lenkepanel sykmelding={sykmelding} nySykmelding={type === 'NYE_SYKMELDINGER'} />
+                        </List.Item>
                     ))}
-            </ol>
+            </List>
         </section>
     )
 }
-
-export default SykmeldingLinkPanel
