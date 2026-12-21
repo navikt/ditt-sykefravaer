@@ -21,7 +21,7 @@ describe('Perioder', () => {
         render(<Perioder perioder={[periode]} parentId="test" />)
 
         expect(screen.getByText('Avventende sykmelding')).toBeInTheDocument()
-        expect(screen.getByText('1.-5. april 2021')).toBeInTheDocument()
+        expect(screen.getByText('1. - 5. april 2021')).toBeInTheDocument()
         expect(screen.getByText('(5 dager)')).toBeInTheDocument()
         expect(screen.getByText('Innspill til arbeidsgiver om tilrettelegging')).toBeInTheDocument()
         expect(screen.getByText('innspill til arbeidsgiver')).toBeInTheDocument()
@@ -44,8 +44,8 @@ describe('Perioder', () => {
 
         render(<Perioder perioder={[periode]} parentId="test" />)
 
-        expect(screen.getByText('20 % sykmelding')).toBeInTheDocument()
-        expect(screen.getByText('1.-5. april 2021')).toBeInTheDocument()
+        expect(screen.getByText('20% sykmelding')).toBeInTheDocument()
+        expect(screen.getByText('1. - 5. april 2021')).toBeInTheDocument()
         expect(screen.getByText('(5 dager)')).toBeInTheDocument()
         expect(screen.getByText('Kan pasienten være i delvis arbeid ved bruk av reisetilskudd?')).toBeInTheDocument()
     })
@@ -65,7 +65,7 @@ describe('Perioder', () => {
         render(<Perioder perioder={[periode]} parentId="test" />)
 
         expect(screen.getByText('Reisetilskudd')).toBeInTheDocument()
-        expect(screen.getByText('1.-5. april 2021')).toBeInTheDocument()
+        expect(screen.getByText('1. - 5. april 2021')).toBeInTheDocument()
         expect(screen.getByText('(5 dager)')).toBeInTheDocument()
     })
 
@@ -84,7 +84,7 @@ describe('Perioder', () => {
         render(<Perioder perioder={[periode]} parentId="test" />)
 
         expect(screen.getByText('Behandlingsdager')).toBeInTheDocument()
-        expect(screen.getByText('1.-5. april 2021')).toBeInTheDocument()
+        expect(screen.getByText('1. - 5. april 2021')).toBeInTheDocument()
         expect(screen.getByText('3 behandlingsdager i løpet av 5 dager')).toBeInTheDocument()
     })
 

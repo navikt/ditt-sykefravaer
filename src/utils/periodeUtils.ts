@@ -69,9 +69,9 @@ export function getPeriodTitle<Periode extends { type: Periodetype; gradert?: { 
         case Periodetype.AVVENTENDE:
             return 'Avventende sykmelding'
         case Periodetype.AKTIVITET_IKKE_MULIG:
-            return '100 % sykmelding'
+            return '100% sykmelding'
         case Periodetype.GRADERT:
-            return `${period.gradert?.grad} % sykmelding`
+            return `${period.gradert?.grad}% sykmelding`
         case Periodetype.REISETILSKUDD:
             return 'Reisetilskudd'
         case Periodetype.BEHANDLINGSDAGER:
@@ -113,11 +113,11 @@ export function getDescription(
 
     switch (period.type) {
         case Periodetype.AKTIVITET_IKKE_MULIG:
-            return `100 % sykmeldt${arbeidsgiverNavn ? ` fra ${arbeidsgiverNavn}` : ''} i ${periodLength} dag${
+            return `100% sykmeldt${arbeidsgiverNavn ? ` fra ${arbeidsgiverNavn}` : ''} i ${periodLength} dag${
                 periodLength > 1 ? 'er' : ''
             }`
         case Periodetype.GRADERT:
-            return `${period.gradert?.grad} % sykmeldt${
+            return `${period.gradert?.grad}% sykmeldt${
                 arbeidsgiverNavn ? ` fra ${arbeidsgiverNavn}` : ''
             } i ${periodLength} dag${periodLength > 1 ? 'er' : ''}`
         case Periodetype.BEHANDLINGSDAGER:

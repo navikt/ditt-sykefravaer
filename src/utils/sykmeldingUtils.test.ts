@@ -248,7 +248,7 @@ describe('getReadableSykmeldingLength', () => {
                 createSykmeldingPeriode({ fom: '2021-04-01', tom: '2021-04-03' }),
             ],
         }
-        expect(getReadableSykmeldingLength(sykmelding)).toBe('1. april-3. juni 2021')
+        expect(getReadableSykmeldingLength(sykmelding)).toBe('1. april - 3. juni 2021')
     })
 
     it('Innenfor samme år og måned', () => {
@@ -260,7 +260,7 @@ describe('getReadableSykmeldingLength', () => {
                 createSykmeldingPeriode({ fom: '2021-06-06', tom: '2021-06-09' }),
             ],
         }
-        expect(getReadableSykmeldingLength(sykmelding)).toBe('1.-24. juni 2021')
+        expect(getReadableSykmeldingLength(sykmelding)).toBe('1. - 24. juni 2021')
     })
 
     it('Forskjellige år', () => {
@@ -271,7 +271,7 @@ describe('getReadableSykmeldingLength', () => {
                 createSykmeldingPeriode({ fom: '2021-01-01', tom: '2021-01-06' }),
             ],
         }
-        expect(getReadableSykmeldingLength(sykmelding)).toBe('25. desember 2020-6. januar 2021')
+        expect(getReadableSykmeldingLength(sykmelding)).toBe('25. desember 2020 - 6. januar 2021')
     })
 })
 

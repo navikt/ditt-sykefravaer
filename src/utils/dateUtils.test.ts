@@ -13,13 +13,13 @@ describe('toReadableDate', () => {
 
 describe('toReadableDatePeriod', () => {
     it('Returnerer måned og år bare én gang hvis fom og tom har samme måned og år', () => {
-        expect(toReadableDatePeriod('2021-04-01', '2021-04-03')).toBe('1.-3. april 2021')
+        expect(toReadableDatePeriod('2021-04-01', '2021-04-03')).toBe('1. - 3. april 2021')
     })
     it('Returnerer begge måneder hvis måneden er forskjellig og året er likt for fom og tom', () => {
-        expect(toReadableDatePeriod('2021-01-01', '2021-04-03')).toBe('1. januar-3. april 2021')
+        expect(toReadableDatePeriod('2021-01-01', '2021-04-03')).toBe('1. januar - 3. april 2021')
     })
     it('Returnerer begge måneder og år hvis måneden og året er forskjellig', () => {
-        expect(toReadableDatePeriod('2020-12-01', '2021-02-03')).toBe('1. desember 2020-3. februar 2021')
+        expect(toReadableDatePeriod('2020-12-01', '2021-02-03')).toBe('1. desember 2020 - 3. februar 2021')
     })
 })
 

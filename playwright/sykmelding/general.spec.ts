@@ -33,7 +33,7 @@ test.describe('sykmeldingtester ikke relatert til en spesifikk bruker', () => {
 
             await expect(page).toHaveURL('/syk/sykefravaer/sykmeldinger/id-apen-sykmelding')
 
-            const datePeriod = `8.-15. januar ${testAar}`
+            const datePeriod = `8. - 15. januar ${testAar}`
             const datePeriodLocator = page.getByText(datePeriod)
 
             await expect(datePeriodLocator.first()).toBeVisible()

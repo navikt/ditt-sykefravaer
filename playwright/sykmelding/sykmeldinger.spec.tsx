@@ -54,7 +54,7 @@ test.describe('Sykmeldinger landingsside', () => {
         const sykmeldingerList = behandlingSection.locator('a')
 
         await expect(sykmeldingerList).toHaveCount(1)
-        await expect(sykmeldingerList.nth(0)).toHaveText('Sykmelding for 8.-15. januar 2026')
+        await expect(sykmeldingerList.nth(0)).toHaveText('Sykmelding for 8. - 15. januar 2026')
     })
 
     test('skal vise nye og tidligere sykmeldinger', async ({ page }) => {

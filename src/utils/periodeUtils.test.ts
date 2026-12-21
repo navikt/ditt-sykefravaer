@@ -36,7 +36,7 @@ describe('periodeUtils', () => {
                 },
                 reisetilskudd: false,
             }
-            expect(getPeriodTitle(periode)).toBe('100 % sykmelding')
+            expect(getPeriodTitle(periode)).toBe('100% sykmelding')
         })
 
         it('Gradert periode', () => {
@@ -53,7 +53,7 @@ describe('periodeUtils', () => {
                 aktivitetIkkeMulig: null,
                 reisetilskudd: false,
             }
-            expect(getPeriodTitle(periode)).toBe('80 % sykmelding')
+            expect(getPeriodTitle(periode)).toBe('80% sykmelding')
         })
 
         it('Reisetilskudd periode', () => {
@@ -220,7 +220,7 @@ describe('periodeUtils', () => {
                 },
                 reisetilskudd: false,
             }
-            expect(getDescription(periode)).toBe('100 % sykmeldt i 3 dager')
+            expect(getDescription(periode)).toBe('100% sykmeldt i 3 dager')
         })
 
         it('100% periode med arbeidsgiver', () => {
@@ -237,7 +237,7 @@ describe('periodeUtils', () => {
                 },
                 reisetilskudd: false,
             }
-            expect(getDescription(periode, 'Nav')).toBe('100 % sykmeldt fra Nav i 3 dager')
+            expect(getDescription(periode, 'Nav')).toBe('100% sykmeldt fra Nav i 3 dager')
         })
 
         it('Gradert periode', () => {
@@ -254,7 +254,7 @@ describe('periodeUtils', () => {
                 aktivitetIkkeMulig: null,
                 reisetilskudd: false,
             }
-            expect(getDescription(periode)).toBe('80 % sykmeldt i 3 dager')
+            expect(getDescription(periode)).toBe('80% sykmeldt i 3 dager')
         })
 
         it('Gradert periode med arbeidsgiver', () => {
@@ -271,7 +271,7 @@ describe('periodeUtils', () => {
                 aktivitetIkkeMulig: null,
                 reisetilskudd: false,
             }
-            expect(getDescription(periode, 'Nav')).toBe('80 % sykmeldt fra Nav i 3 dager')
+            expect(getDescription(periode, 'Nav')).toBe('80% sykmeldt fra Nav i 3 dager')
         })
 
         it('Reisetilskudd periode', () => {
