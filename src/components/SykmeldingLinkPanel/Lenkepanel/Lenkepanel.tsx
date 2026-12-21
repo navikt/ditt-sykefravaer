@@ -27,14 +27,14 @@ export default function Lenkepanel({ sykmelding, nySykmelding }: LenkepanelProps
     return (
         <LinkCard
             data-color={nySykmelding ? 'warning' : 'accent'}
-            style={{ backgroundColor: nySykmelding ? 'rgb(255 164 0 / 12%)' : 'transparent' }}
+            style={{ backgroundColor: nySykmelding ? 'var(--ax-bg-softA)' : undefined }}
         >
             <Box asChild borderRadius="12" padding="space-8">
                 <LinkCard.Icon>{LenkepanelIkon(nySykmelding, avslaattSykmelding)}</LinkCard.Icon>
             </Box>
             <LinkCard.Title as={'h3'}>
                 <LinkCard.Anchor asChild>
-                    <Link href={`/sykmeldinger/${id}`}>{getSykmeldingTitle(sykmelding)}</Link>
+                    <Link href={`/sykmeldinger/${id}`}>{getSykmeldingTitle(sykmelding, true)}</Link>
                 </LinkCard.Anchor>
             </LinkCard.Title>
             <LinkCard.Description>

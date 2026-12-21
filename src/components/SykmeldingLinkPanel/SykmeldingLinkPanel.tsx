@@ -44,8 +44,6 @@ export default function SykmeldingLinkPanel({
         }
     }
 
-    const fjernListUtforming = '[&>ol]:list-none [&>ol]:pl-0 [&>ol>li]:pl-0'
-
     return (
         <section aria-labelledby={type} className={styles.lenkepanelContainer}>
             <header className={styles.lenkepanelContainerHeader}>
@@ -63,7 +61,7 @@ export default function SykmeldingLinkPanel({
                     </Select>
                 )}
             </header>
-            <List as={'ol'} className={fjernListUtforming}>
+            <List as={'ol'} className={styles.lenkepanelContainerSykmeldinger}>
                 {sortBy === SortBy.DATE &&
                     sykmeldingerSortedByDate.map((sykmelding, index) => (
                         <List.Item key={index}>

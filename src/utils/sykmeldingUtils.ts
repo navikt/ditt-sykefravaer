@@ -38,7 +38,7 @@ export function isSendtSykmelding(sykmelding: Sykmelding): boolean {
  * Used for displaying the title.
  * @return {string}
  */
-export function getSykmeldingTitle(sykmelding: Sykmelding | undefined, visPeriode: boolean = true): string {
+export function getSykmeldingTitle(sykmelding: Sykmelding | undefined, visPeriode: boolean = false): string {
     if (sykmelding) {
         const periode =
             visPeriode && sykmelding.sykmeldingsperioder.length > 0
