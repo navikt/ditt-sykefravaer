@@ -40,7 +40,10 @@ export function isSendtSykmelding(sykmelding: Sykmelding): boolean {
  */
 export function getSykmeldingTitle(sykmelding: Sykmelding | undefined, visPeriode: boolean = true): string {
     if (sykmelding) {
-        const periode = visPeriode ? ' for ' + getReadableSykmeldingLength(sykmelding) : ''
+        const periode =
+            visPeriode && sykmelding.sykmeldingsperioder.length > 0
+                ? ' for ' + getReadableSykmeldingLength(sykmelding)
+                : ''
 
         if (isUtenlandsk(sykmelding)) return 'Utenlandsk sykmelding' + periode
         if (sykmelding?.papirsykmelding) return 'Papirsykmelding' + periode
