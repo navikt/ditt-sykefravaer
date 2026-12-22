@@ -1,65 +1,60 @@
 import { ReactElement } from 'react'
+import { LinkCard, Box, Tag, List, BodyShort } from '@navikt/ds-react'
 import Link from 'next/link'
-import { BodyShort, LinkPanel } from '@navikt/ds-react'
+import LenkepanelIkon from './LenkePanelIkon'
 
-import { getReadableSykmeldingLength, getSykmeldingTitle } from '../../../utils/sykmeldingUtils'
+import { getSykmeldingTitle } from '../../../utils/sykmeldingUtils'
 import { getDescription } from '../../../utils/periodeUtils'
-import { cn } from '../../../utils/tw-utils'
 import { Sykmelding } from '../../../types/sykmelding/sykmelding'
-
-import LenkepanelIcon from './LenkepanelIcon'
-import LenkepanelEtikett from './LenkepanelEtikett'
+import LenkePanelTag from './LenkePanelTag'
 
 interface LenkepanelProps {
     sykmelding: Sykmelding
-    notifying: boolean
+    nySykmelding: boolean
 }
 
-export function Lenkepanel({ sykmelding, notifying }: LenkepanelProps): ReactElement {
-    const { status, behandlingsutfallStatus, arbeidsgiverNavn, id, papirsykmelding } = {
+export default function Lenkepanel({ sykmelding, nySykmelding }: LenkepanelProps): ReactElement {
+    const { status, behandlingsutfallStatus, arbeidsgiverNavn, id } = {
         status: sykmelding.sykmeldingStatus.statusEvent,
         behandlingsutfallStatus: sykmelding.behandlingsutfall.status,
         arbeidsgiverNavn: sykmelding.sykmeldingStatus.arbeidsgiver?.orgNavn ?? '',
         id: sykmelding.id,
-        papirsykmelding: sykmelding.papirsykmelding ?? false,
     }
-    const sykmeldingPeriod: string = getReadableSykmeldingLength(sykmelding)
+    const [tagFarge, tagTekst] = LenkePanelTag(status, behandlingsutfallStatus) ?? [undefined, undefined]
+    const avslaattSykmelding = tagFarge === 'warning'
+    const visTag = tagFarge && (!nySykmelding || avslaattSykmelding)
 
     return (
-        <Link href={`/sykmeldinger/${id}`} passHref legacyBehavior>
-            <LinkPanel
-                className={cn('mb-4 p-6 [&>div]:w-full', {
-                    'border-ax-warning-400 bg-ax-warning-100 hover:border-ax-warning-600': notifying,
-                })}
-                border
-            >
-                <div className="flex gap-3 max-[560px]:flex-col">
-                    <div className="mr-8 hidden ax-md:block">
-                        <LenkepanelIcon
-                            behandlingsutfall={behandlingsutfallStatus}
-                            isPaper={Boolean(papirsykmelding)}
-                        />
-                    </div>
-                    <div className="grow">
-                        <BodyShort>{sykmeldingPeriod}</BodyShort>
-                        <BodyShort size="large" className="font-semibold">
-                            {getSykmeldingTitle(sykmelding)}
-                        </BodyShort>
-                        <ul className="list-disc list-outside ms-4">
-                            {sykmelding.sykmeldingsperioder.map((periode, index) => (
-                                <li key={index} className="pl-1.5 leading-relaxed">
-                                    {getDescription(periode, arbeidsgiverNavn)}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                    <div className="flex shrink-0 items-center">
-                        <LenkepanelEtikett status={status} behandlingsutfall={behandlingsutfallStatus} />
-                    </div>
-                </div>
-            </LinkPanel>
-        </Link>
+        <LinkCard
+            data-color={nySykmelding ? 'warning' : 'accent'}
+            style={{ backgroundColor: nySykmelding ? 'var(--ax-bg-softA)' : undefined }}
+        >
+            <Box asChild borderRadius="12" padding="space-8">
+                <LinkCard.Icon>{LenkepanelIkon(nySykmelding, avslaattSykmelding)}</LinkCard.Icon>
+            </Box>
+            <LinkCard.Title as={'h3'}>
+                <LinkCard.Anchor asChild>
+                    <Link href={`/sykmeldinger/${id}`}>{getSykmeldingTitle(sykmelding, true)}</Link>
+                </LinkCard.Anchor>
+            </LinkCard.Title>
+            <LinkCard.Description>
+                {sykmelding.sykmeldingsperioder.length === 1 ? (
+                    <BodyShort>{getDescription(sykmelding.sykmeldingsperioder[0], arbeidsgiverNavn)}</BodyShort>
+                ) : (
+                    <List as={'ul'}>
+                        {sykmelding.sykmeldingsperioder.map((periode, index) => (
+                            <List.Item key={index}>{getDescription(periode, arbeidsgiverNavn)}</List.Item>
+                        ))}
+                    </List>
+                )}
+            </LinkCard.Description>
+            {visTag && (
+                <LinkCard.Footer>
+                    <Tag size="small" data-color={tagFarge}>
+                        {tagTekst}
+                    </Tag>
+                </LinkCard.Footer>
+            )}
+        </LinkCard>
     )
 }
-
-export default Lenkepanel

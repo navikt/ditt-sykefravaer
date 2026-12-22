@@ -1,3 +1,6 @@
+import { nyeSykmeldinger } from '../../src/data/mock/mock-db/scenarios/grunnleggende'
+import { toReadableDatePeriod } from '../../src/utils/dateUtils'
+
 import { gotoScenario } from '../utils/user-actions'
 import { test, expect } from '../utils/fixtures'
 
@@ -20,23 +23,28 @@ test.describe('Sykmeldinger landingsside', () => {
         await expect(page.locator('text=Du har ingen nye sykmeldinger')).toBeVisible()
         await expect(page.locator('text=Tidligere sykmeldinger')).toBeVisible()
 
-        await expect(page.getByRole('link', { name: /Sendt til Nav/ })).toBeVisible()
-        await expect(page.getByRole('link', { name: /Sendt til arbeidsgiver/ })).toBeVisible()
-        await expect(page.getByRole('link', { name: /Avbrutt av deg/ })).toBeVisible()
-        await expect(page.getByRole('link', { name: /Avvist av Nav/ })).toBeVisible()
-        await expect(page.getByRole('link', { name: /Utgått/ })).toBeVisible()
+        await expect(page.getByText('Sendt til Nav', { exact: true })).toBeVisible()
+        await expect(page.getByText('Sendt til arbeidsgiver', { exact: true })).toBeVisible()
+        await expect(page.getByText('Avbrutt av deg', { exact: true })).toBeVisible()
+        await expect(page.getByText('Avvist av Nav', { exact: true })).toBeVisible()
+        await expect(page.getByText('Utgått', { exact: true })).toBeVisible()
     })
 
     test('skal vise bare nye sykmeldinger, sortert stigende etter dato', async ({ page }) => {
+        const [nyeste, eldste, mellomste] = nyeSykmeldinger().sykmeldinger
+
         await gotoScenario('nyeSykmeldinger')(page)
 
-        const lenkepanelContainer = page.getByRole('region', { name: 'Nye sykmeldinger' })
-        const sykmeldingerList = lenkepanelContainer.locator('a')
+        const seksjon = page.getByRole('region', { name: 'Nye sykmeldinger' })
+        const [eldstePeriode] = eldste.sykmeldingsperioder
+        const [mellomstePeriode] = mellomste.sykmeldingsperioder
+        const [nyestePeriode] = nyeste.sykmeldingsperioder
 
-        await expect(sykmeldingerList).toHaveCount(3)
-        await expect(sykmeldingerList.nth(0)).toHaveText(/Papirsykmelding/)
-        await expect(sykmeldingerList.nth(1)).toHaveText(/Avvist av Nav/)
-        await expect(sykmeldingerList.nth(2)).toHaveText(/Sykmelding/)
+        await expect(seksjon.getByRole('link')).toHaveText([
+            `Papirsykmelding for ${toReadableDatePeriod(eldstePeriode.fom, eldstePeriode.tom)}`,
+            `Sykmelding for ${toReadableDatePeriod(mellomstePeriode.fom, mellomstePeriode.tom)}`,
+            `Sykmelding for ${toReadableDatePeriod(nyestePeriode.fom, nyestePeriode.tom)}`,
+        ])
     })
 
     test('skal vise under behandling i egen seksjon', async ({ page }) => {
@@ -46,7 +54,7 @@ test.describe('Sykmeldinger landingsside', () => {
         const sykmeldingerList = behandlingSection.locator('a')
 
         await expect(sykmeldingerList).toHaveCount(1)
-        await expect(sykmeldingerList.nth(0)).toHaveText(/Sendt til arbeidsgiver/)
+        await expect(sykmeldingerList.nth(0)).toHaveText('Sykmelding for 8. - 15. januar 2026')
     })
 
     test('skal vise nye og tidligere sykmeldinger', async ({ page }) => {
@@ -72,6 +80,6 @@ test.describe('Sykmeldinger landingsside', () => {
         await gotoScenario('avvistData')(page)
 
         const newSection = page.getByRole('region', { name: 'Nye sykmeldinger' })
-        await expect(newSection.getByRole('link', { name: /Avvist av Nav/ })).toBeVisible()
+        await expect(newSection.getByText('Avvist av Nav', { exact: true })).toBeVisible()
     })
 })

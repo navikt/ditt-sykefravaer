@@ -9,10 +9,13 @@
     margin-bottom: var(--ax-space-8);
 }
 
-/* ordered list */
-.lenkepanelContainer .lenkepanelContainerSykmeldinger {
+.lenkepanelContainerSykmeldinger > ol {
     list-style-type: none;
-    padding: 0;
+    padding-left: 0;
+}
+
+.lenkepanelContainerSykmeldinger > ol > li {
+    padding-left: 0;
 }
 
 .lenkepanelContainer:not(:first-child) {

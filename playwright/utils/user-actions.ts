@@ -127,31 +127,27 @@ export function navigateToFirstSykmelding(
                 break
         }
 
-        // Text in aria-label
-        let linkRegexp: RegExp
-        switch (variant) {
-            case '100%':
-                linkRegexp = /100% sykmeldt/i
-                break
-            case 'egenmelding':
-                linkRegexp = /Egenmelding/i
-                break
-            case 'papirsykmelding':
-                linkRegexp = /Papirsykmelding/i
-                break
-            case 'utenlandsk':
-                linkRegexp = /Utenlandsk/i
-                break
-            case 'avventende':
-                linkRegexp = /Avventende sykmelding/i
-                break
+        const seksjon = page.getByRole('region', { name: sectionRegex })
+
+        if (variant === '100%' || variant === 'avventende') {
+            const periodeTekst = variant === '100%' ? /^100\s*%\s+sykmeldt\b/i : /^Avventende sykmelding i\b/i
+            await seksjon
+                .getByRole('listitem')
+                .filter({ has: page.getByText(periodeTekst) })
+                .getByRole('heading', { level: 3 })
+                .getByRole('link')
+                .first()
+                .click()
+            return
         }
 
-        await page
-            .getByRole('region', { name: sectionRegex })
-            .getByRole('link', { name: new RegExp(linkRegexp) })
-            .first()
-            .click()
+        const lenketittel = {
+            egenmelding: /^Egenmelding for /i,
+            papirsykmelding: /^Papirsykmelding for /i,
+            utenlandsk: /^Utenlandsk sykmelding for /i,
+        }[variant]
+
+        await seksjon.getByRole('link', { name: lenketittel }).first().click()
     }
 }
 
