@@ -78,6 +78,8 @@ spec:
         - application: syfomotebehov
           namespace: team-esyfo
         - application: nav-dekoratoren
+          namespace: navno
+        - application: nav-dekoratoren
           namespace: personbruker
         - application: sykepengedager-informasjon
           namespace: team-esyfo
