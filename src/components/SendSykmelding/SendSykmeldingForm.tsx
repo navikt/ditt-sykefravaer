@@ -1,7 +1,6 @@
 import { ReactElement, useRef } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Alert } from '@navikt/ds-react'
-import dynamic from 'next/dynamic'
 
 import { Sykmelding } from '../../types/sykmelding/sykmelding'
 import { ArbeidssituasjonType, Blad, LottOgHyre, YesOrNo } from '../../types/sykmelding/sykmeldingCommon'
@@ -21,10 +20,6 @@ import ActionSection from './FormSections/ActionSection'
 import ArbeidssituasjonSection from './FormSections/Arbeidssituasjon/ArbeidssituasjonSection'
 import ErrorSection from './FormSections/ErrorSection'
 import { LockSubmitProvider } from './FormSections/shared/LockSubmitContext'
-
-const FormDevTools = dynamic(() => import('../FormComponents/DevTools/FormDevTools'), {
-    ssr: false,
-})
 
 export interface FormValues extends EgenmeldingsdagerSubForm {
     erOpplysningeneRiktige: YesOrNo | null
@@ -144,7 +139,6 @@ function SendSykmeldingForm({ sykmelding, onSykmeldingAvbrutt }: Props): ReactEl
                         sendResult={sendSmMut}
                         onSykmeldingAvbrutt={onSykmeldingAvbrutt}
                     />
-                    {process.env.NODE_ENV !== 'production' && <FormDevTools />}
                 </form>
             </LockSubmitProvider>
         </FormProvider>
