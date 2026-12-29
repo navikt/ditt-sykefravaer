@@ -1,11 +1,12 @@
 import { ReactElement } from 'react'
-import { Alert, BodyShort, Button, Heading, Link, Skeleton } from '@navikt/ds-react'
+import { BodyShort, Button, Heading, Link, Skeleton } from '@navikt/ds-react'
 import { isAfter } from 'date-fns'
 
 import useHarSoknad from '../../hooks/sykmelding/useHarSoknad'
 import useOptIn from '../../hooks/sykmelding/useOptIn'
 import { dagensDato } from '../../utils/dagensDato'
 import { ArbeidssituasjonType } from '../../types/sykmelding/sykmeldingCommon'
+import Alert from '../alert/Alert'
 
 export function OptIn({
     sykmeldingId,

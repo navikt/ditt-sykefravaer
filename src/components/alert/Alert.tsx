@@ -11,10 +11,12 @@ export default function Alert({
     children,
     variant,
     className,
+    size = 'medium',
 }: {
     children: ReactNode
     variant: Variant
     className?: string
+    size?: 'small' | 'medium'
 }) {
     type Variantdesign = {
         farge: InfoCardProps['data-color']
@@ -40,7 +42,7 @@ export default function Alert({
     }
 
     return (
-        <InfoCard data-color={variantutforming[variant].farge} className={className}>
+        <InfoCard data-color={variantutforming[variant].farge} className={className} size={size}>
             <InfoCard.Message icon={variantutforming[variant].ikon}>{children}</InfoCard.Message>
         </InfoCard>
     )
