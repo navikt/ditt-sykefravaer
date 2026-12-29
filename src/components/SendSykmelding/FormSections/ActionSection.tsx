@@ -1,9 +1,10 @@
 import { ReactElement, useEffect, useRef, useState } from 'react'
-import { Alert, BodyShort, Box, Button, Heading } from '@navikt/ds-react'
+import { BodyShort, Box, Button, Heading } from '@navikt/ds-react'
 import { useFormContext } from 'react-hook-form'
 import { XMarkIcon } from '@navikt/aksel-icons'
 import { UseMutationResult } from '@tanstack/react-query'
 
+import Alert from '../../alert/Alert'
 import { FormValues } from '../SendSykmeldingForm'
 import { QuestionWrapper } from '../../FormComponents/FormStructure'
 import { isArbeidstaker } from '../../../utils/arbeidssituasjonUtils'
@@ -66,7 +67,7 @@ function ActionSection({ sykmeldingId, sendResult, onSykmeldingAvbrutt }: Props)
                 />
             )}
             {sendResult.isError && (
-                <Alert className="mt-8" variant="error" role="alert">
+                <Alert className="mt-8" variant="error">
                     <Heading size="small" level="3" spacing>
                         Klarte ikke å sende inn sykmeldingen
                     </Heading>
@@ -109,7 +110,7 @@ function AvbrytTrengerNySykmelding({ sykmeldingId }: { sykmeldingId: string }): 
                 Avbryt sykmeldingen
             </Button>
             {avbrytMutation.isError && (
-                <Alert className="mt-4" variant="error" role="alert">
+                <Alert className="mt-4" variant="error">
                     Det oppsto en feil ved avbryting av sykmeldingen. Vennligst prøv igjen senere.
                 </Alert>
             )}
@@ -169,7 +170,7 @@ function AvbrytSykmeldingen({
                 onClick={closeAvbryt}
             />
             {avbrytMutation.isError && (
-                <Alert className="mt-4" variant="error" role="alert">
+                <Alert className="mt-4" variant="error">
                     Det oppsto en feil ved avbryting av sykmeldingen. Vennligst prøv igjen senere.
                 </Alert>
             )}

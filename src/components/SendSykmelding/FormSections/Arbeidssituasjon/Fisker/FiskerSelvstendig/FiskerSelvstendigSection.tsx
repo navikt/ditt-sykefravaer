@@ -1,6 +1,6 @@
 import React, { ReactElement } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert, Skeleton } from '@navikt/ds-react'
+import { Skeleton } from '@navikt/ds-react'
 
 import { Sykmelding } from '../../../../../../types/sykmelding/sykmelding'
 import HarBruktEgenmeldingsPerioderField from '../../Frilanser/HarBruktEgenmeldingsPerioderField'
@@ -15,6 +15,7 @@ import useVentetid from '../../../../../../hooks/sykmelding/useVentetid'
 import { useLockSubmit } from '../../../shared/LockSubmitContext'
 import { onOrAfter } from '../../../../../../utils/dateUtils'
 import { logger } from '@navikt/next-logger'
+import Alert from '../../../../../alert/Alert'
 
 interface Props {
     sykmelding: Sykmelding
@@ -44,7 +45,7 @@ function FiskerSelvstendigSection({ sykmelding }: Props): ReactElement | null {
 
     if (hasError) {
         return (
-            <Alert variant="error" role="alert" className="mt-4">
+            <Alert variant="error" className="mt-4">
                 Vi klarte dessverre ikke å hente informasjonen som trengs for at du kan bruke sykmeldingen. Vennligst
                 prøv igjen senere.
             </Alert>

@@ -1,11 +1,12 @@
 import { ReactElement } from 'react'
-import { Alert, Box, Button, Detail, Heading } from '@navikt/ds-react'
+import { Box, Button, Detail, Heading } from '@navikt/ds-react'
 import { PencilWritingIcon } from '@navikt/aksel-icons'
 
 import { Sykmelding } from '../../../../types/sykmelding/sykmelding'
 import { toReadableDate } from '../../../../utils/dateUtils'
 import HintToNextOlderSykmelding from '../../../ForceOrder/HintToNextOlderSykmelding'
 import SykmeldingSykmeldtSection from '../../../Sykmelding/SykmeldingerSykmeldt/SykmeldingSykmeldtSection'
+import Alert from '../../../alert/Alert'
 
 interface OkAvbruttSykmeldingProps {
     sykmelding: Sykmelding

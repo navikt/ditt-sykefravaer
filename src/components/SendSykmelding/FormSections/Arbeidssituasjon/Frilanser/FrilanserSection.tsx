@@ -1,6 +1,5 @@
 import React, { ReactElement } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert } from '@navikt/ds-react'
 import { logger } from '@navikt/next-logger'
 
 import { useShouldShowSummaryForFrilanser } from '../formProgressUtils'
@@ -11,6 +10,7 @@ import useVentetid from '../../../../../hooks/sykmelding/useVentetid'
 import { ArbeidssituasjonType, YesOrNo } from '../../../../../types/sykmelding/sykmeldingCommon'
 import { onOrAfter } from '../../../../../utils/dateUtils'
 import { useLockSubmit } from '../../shared/LockSubmitContext'
+import Alert from '../../../../alert/Alert'
 
 import HarBruktEgenmeldingsPerioderField from './HarBruktEgenmeldingsPerioderField'
 import FrilanserEgenmeldingPerioderField from './FrilanserEgenmeldingPerioderField'
@@ -51,7 +51,7 @@ function FrilanserSection({ sykmeldingId, sykmeldingStartDato, arbeidssituasjon 
 
     if (hasError) {
         return (
-            <Alert variant="error" role="alert" className="mt-4">
+            <Alert variant="error" className="mt-4">
                 Vi klarte dessverre ikke å hente informasjonen som trengs for at du kan bruke sykmeldingen. Vennligst
                 prøv igjen senere.
             </Alert>

@@ -1,5 +1,5 @@
 import React, { ReactElement } from 'react'
-import { Accordion, Alert } from '@navikt/ds-react'
+import { Accordion } from '@navikt/ds-react'
 import { logger } from '@navikt/next-logger'
 import * as R from 'remeda'
 
@@ -8,6 +8,7 @@ import { InfoOmDigitalSykmelding, SerIkkeSykmelding } from '../InfoOmDigitalSykm
 import { isActiveSykmelding, isUnderbehandling } from '../../utils/sykmeldingUtils'
 import useSykmeldinger from '../../hooks/sykmelding/useSykmeldinger'
 import { Sykmelding } from '../../types/sykmelding/sykmelding'
+import Alert from '../alert/Alert'
 
 import { SykmeldingerListSkeleton } from './SykmeldingerSkeletons'
 
@@ -19,19 +20,11 @@ function SykmeldingerListAll(): ReactElement {
     }
 
     if (error) {
-        return (
-            <Alert variant="error" role="alert" aria-live="polite">
-                Vi har problemer med baksystemene for øyeblikket.
-            </Alert>
-        )
+        return <Alert variant="error">Vi har problemer med baksystemene for øyeblikket.</Alert>
     }
     if (data == null) {
         logger.error('Sykmeldinger is undefined')
-        return (
-            <Alert variant="error" role="alert" aria-live="polite">
-                En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.
-            </Alert>
-        )
+        return <Alert variant="error">En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.</Alert>
     }
 
     const { underBehandling, apenSykmeldinger, pastSykmeldinger } = filterSykmeldinger(data)

@@ -1,7 +1,7 @@
-import { Alert } from '@navikt/ds-react'
 import React from 'react'
 
 import { isOpplaering } from '../../utils/environment'
+import Alert from '.././alert/Alert'
 
 export const LabsWarning = () => {
     if (!isOpplaering()) {

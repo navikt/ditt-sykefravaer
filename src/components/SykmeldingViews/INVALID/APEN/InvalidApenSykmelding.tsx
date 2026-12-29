@@ -1,4 +1,4 @@
-import { Alert, Button, ConfirmationPanel } from '@navikt/ds-react'
+import { Button, ConfirmationPanel } from '@navikt/ds-react'
 import { useController, useForm } from 'react-hook-form'
 import { ReactElement } from 'react'
 
@@ -12,6 +12,7 @@ import {
     SykmeldingChangeStatus,
     useChangeSykmeldingStatus,
 } from '../../../../hooks/sykmelding/useChangeSykmeldingStatus'
+import Alert from '../../../alert/Alert'
 
 type InvalidApenSykmeldingProps = {
     sykmelding: Sykmelding
@@ -65,7 +66,7 @@ function InvalidApenSykmelding({ sykmelding }: InvalidApenSykmeldingProps): Reac
 
                 {mutationError && (
                     <div className="mb-4">
-                        <Alert variant="error" role="alert" aria-live="polite">
+                        <Alert variant="error">
                             {' '}
                             {/* TODO */}
                             OOOPS! Noe gikk galt. Prøv igjen senere.

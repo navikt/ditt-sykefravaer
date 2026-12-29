@@ -1,9 +1,10 @@
 import React, { ReactElement } from 'react'
-import { Alert } from '@navikt/ds-react'
+
+import Alert from '../../../../alert/Alert'
 
 function FlereArbeidsgivereInfo(): ReactElement {
     return (
-        <Alert className="mt-4" variant="warning" role="status">
+        <Alert className="mt-4" variant="warning">
             Dersom du er syk fra flere arbeidsforhold, må du be legen din om å skrive en sykmelding for hvert
             arbeidsforhold.
         </Alert>

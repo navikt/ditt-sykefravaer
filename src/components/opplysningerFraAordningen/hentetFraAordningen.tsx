@@ -1,4 +1,4 @@
-import { Alert, BodyLong, BodyShort, Box, Button, Heading, ReadMore } from '@navikt/ds-react'
+import { BodyLong, BodyShort, Box, Button, Heading, ReadMore } from '@navikt/ds-react'
 import { ExternalLinkIcon } from '@navikt/aksel-icons'
 import React from 'react'
 
@@ -6,6 +6,7 @@ import { tilLesbarDatoMedArstall, tilLesbarDatoOgKlokkeslett } from '../../utils
 import { breadcrumbBuilders, useUpdateBreadcrumbs } from '../../hooks/useBreadcrumbs'
 import { Inntekt } from '../../pages/beskjed/[id]'
 import { Melding } from '../../types/melding'
+import Alert from '.././alert/Alert'
 
 import { ForelagteInntektInfoBoks } from './forelagteInntektInfoBoks'
 

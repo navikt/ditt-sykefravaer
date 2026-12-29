@@ -1,8 +1,9 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { Alert, BodyShort, Button, Label, Textarea } from '@navikt/ds-react'
+import { BodyShort, Button, Label, Textarea } from '@navikt/ds-react'
 import { MagnifyingGlassIcon } from '@navikt/aksel-icons'
 
 import { cn } from '../../utils/tw-utils'
+import Alert from '.././alert/Alert'
 import { logEvent } from '../umami/umami'
 
 import { OpprettFeedbackResponse } from './queryhooks/useOpprettFlexjarFeedback'

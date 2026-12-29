@@ -1,6 +1,6 @@
 import { ReactElement } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert, BodyLong, ReadMore } from '@navikt/ds-react'
+import { BodyLong, ReadMore } from '@navikt/ds-react'
 
 import { YesOrNo } from '../../../../../types/sykmelding/sykmeldingCommon'
 import { QuestionWrapper } from '../../../../FormComponents/FormStructure'
@@ -8,6 +8,7 @@ import { sporsmal } from '../../../../../utils/sporsmal'
 import YesNoField from '../../../../FormComponents/YesNoField/YesNoField'
 import { FormValues } from '../../../SendSykmeldingForm'
 import { NaermesteLeder } from '../../../../../types/sykmelding/brukerinformasjon'
+import Alert from '../../../../alert/Alert'
 
 interface Props {
     narmesteLeder: NaermesteLeder
@@ -45,7 +46,7 @@ function ArbeidsgiverRiktigNarmesteLederField({ narmesteLeder }: Props): ReactEl
                 neiTekst="Nei, det er feil person"
             />
             {riktigNarmesteLeder != null && (
-                <Alert className="my-8" variant="info" aria-live="polite">
+                <Alert className="my-8" variant="info">
                     {riktigNarmesteLeder === YesOrNo.YES
                         ? `Vi sender sykmeldingen til ${narmesteLeder.navn}, som finner den ved å logge inn på nav.no`
                         : 'Vi ber arbeidsgiveren din om å oppdatere navnet. Du trenger ikke gjøre noe mer.'}

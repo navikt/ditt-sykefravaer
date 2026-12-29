@@ -1,4 +1,4 @@
-import { Alert, BodyShort, Button, Heading, LinkPanel, Modal, Popover, Tooltip } from '@navikt/ds-react'
+import { InlineMessage, BodyShort, Button, Heading, LinkPanel, Modal, Popover, Tooltip } from '@navikt/ds-react'
 import React, { CSSProperties, ReactElement, useCallback, useState } from 'react'
 import { SandboxIcon } from '@navikt/aksel-icons'
 import * as R from 'remeda'
@@ -105,9 +105,9 @@ function SykmeldingPicker() {
 
     return (
         <div>
-            <Alert variant="warning" size="small" className="mt-2" inline role="status">
+            <InlineMessage status="warning" className="mt-2" size="small">
                 Endring av scenario vil slette eventuelle innsendinger og endringer du har gjort.
-            </Alert>
+            </InlineMessage>
             {grupper.map(([gruppe, scenarioer]) => (
                 <React.Fragment key={gruppe}>
                     <Heading size="small" level="4" className="mt-2">

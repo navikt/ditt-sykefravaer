@@ -1,5 +1,5 @@
 import React, { ReactElement } from 'react'
-import { Alert, BodyShort, Heading, Link as DsLink } from '@navikt/ds-react'
+import { BodyShort, Heading, Link as DsLink } from '@navikt/ds-react'
 import { useFormContext } from 'react-hook-form'
 
 import { Sykmelding } from '../../../../../types/sykmelding/sykmelding'
@@ -8,6 +8,7 @@ import Spinner from '../../../../Spinner/Spinner'
 import { useShouldShowSeveralArbeidsgivereInfo } from '../formProgressUtils'
 import { YesOrNo } from '../../../../../types/sykmelding/sykmeldingCommon'
 import { Arbeidsgiver } from '../../../../../types/sykmelding/brukerinformasjon'
+import Alert from '../../../../alert/Alert'
 
 import FlereArbeidsgivereField from './FlereArbeidsgivereField'
 import FlereArbeidsgivereInfo from './FlereArbeidsgivereInfo'
@@ -28,7 +29,7 @@ function FlereArbeidsgivereSection({ sykmelding, arbeidsgivere }: Props): ReactE
     if (isLoading) return <Spinner headline="Laster informasjon..." />
     if (error) {
         return (
-            <Alert className="mt-4" variant="error" role="alert">
+            <Alert className="mt-4" variant="error">
                 <Heading spacing size="small" level="3">
                     Det skjedde en feil ved lasting av informasjon.
                 </Heading>

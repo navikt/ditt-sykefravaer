@@ -1,6 +1,6 @@
 import React, { ReactElement, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert, BodyShort, Heading, Link as DsLink } from '@navikt/ds-react'
+import { BodyShort, Heading, Link as DsLink } from '@navikt/ds-react'
 
 import { Periodetype, Sykmelding } from '../../../../types/sykmelding/sykmelding'
 import { arbeidssituasjonDependentFields, useShouldArbeidssituasjonShow } from '../shared/sykmeldingUtils'
@@ -11,6 +11,7 @@ import { FormValues } from '../../SendSykmeldingForm'
 import Spinner from '../../../Spinner/Spinner'
 import useTidligereArbeidsgivereById from '../../../../hooks/sykmelding/useTidligereArbeidsgivereById'
 import { Brukerinformasjon } from '../../../../types/sykmelding/brukerinformasjon'
+import Alert from '../../../alert/Alert'
 
 import { ArbeidssituasjonInfo } from './ArbeidssituasjonInfo'
 import ArbeidssituasjonField from './ArbeidssituasjonField'
@@ -61,7 +62,7 @@ function ArbeidssituasjonSection({ sykmelding, brukerinformasjon }: Props): Reac
                 (loading ? (
                     <Spinner headline="Laster arbeidsgivere" />
                 ) : error ? (
-                    <Alert className="mt-6" variant="error" role="alert">
+                    <Alert className="mt-6" variant="error">
                         <Heading spacing size="small" level="3">
                             Det skjedde en feil ved lasting av arbeidsgivere.
                         </Heading>

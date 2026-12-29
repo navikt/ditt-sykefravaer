@@ -1,8 +1,9 @@
 import { ReactElement } from 'react'
-import { Alert, BodyShort, Detail } from '@navikt/ds-react'
+import { BodyShort, Detail } from '@navikt/ds-react'
 
 import { Behandlingsutfall, SykmeldingStatus } from '../../types/sykmelding/sykmelding'
 import { toReadableDate } from '../../utils/dateUtils'
+import Alert from '../alert/Alert'
 
 interface StatusBannerProps {
     sykmeldingStatus: SykmeldingStatus
@@ -31,7 +32,7 @@ function StatusBanner({
 
     if (sykmeldingStatus.statusEvent === 'SENDT') {
         return (
-            <Alert variant="success" role="status">
+            <Alert variant="success">
                 <BodyShort className="font-ax-bold mb-6">
                     {isEgenmeldingsKvittering
                         ? `Egenmeldingsdagene ble sendt til ${sykmeldingStatus.arbeidsgiver?.orgNavn}.`
@@ -45,7 +46,7 @@ function StatusBanner({
 
     if (sykmeldingStatus.statusEvent === 'BEKREFTET') {
         return (
-            <Alert variant="success" role="status">
+            <Alert variant="success">
                 <BodyShort className="font-ax-bold mb-6">
                     {egenmeldt ? 'Egenmeldingen ble sendt til Nav.' : 'Sykmeldingen ble sendt til Nav.'}
                     {' Du finner den på Ditt sykefravær. Du får en melding fra oss hvis vi trenger noe mer fra deg.'}

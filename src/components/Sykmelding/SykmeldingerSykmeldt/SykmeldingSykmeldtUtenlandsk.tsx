@@ -1,10 +1,10 @@
 import { ReactElement } from 'react'
-import { Alert } from '@navikt/ds-react'
 
 import { isV3 } from '../../../utils/sykmeldingUtils'
 import { UtenlandskSykmelding } from '../../../utils/utenlanskUtils'
 import { getSykmeldingperioderSorted } from '../../../utils/periodeUtils'
 import { finnEgenmeldingsdager } from '../../../utils/egenmeldingsdagerUtils'
+import Alert from '../.././alert/Alert'
 
 import Perioder from './Felles/Perioder'
 import SykmeldingenGjelder from './Felles/SykmeldingenGjelder'
