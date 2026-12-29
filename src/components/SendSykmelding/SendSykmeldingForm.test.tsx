@@ -21,7 +21,6 @@ vi.mock('../../utils/environment', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../utils/environment')>()),
     autofillEnabled: () => false,
 }))
-vi.mock('next/dynamic', () => ({ default: () => () => null }))
 vi.mock('./FormSections/Arbeidssituasjon/ArbeidssituasjonSection', () => ({ default: () => null }))
 
 describe('SendSykmeldingForm', () => {
