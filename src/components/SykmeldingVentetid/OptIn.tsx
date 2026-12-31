@@ -49,7 +49,7 @@ export function OptIn({
 
     if (optInSuccess) {
         return (
-            <Alert variant="info" size="small">
+            <Alert variant="info" role="status" size="small">
                 <Heading size="xsmall" level="3" spacing>
                     Vi oppretter søknad etter sykmeldingsperioden er over
                 </Heading>
@@ -63,7 +63,7 @@ export function OptIn({
 
     if (harSoknadData?.harSoknad) {
         return (
-            <Alert variant="info" size="small">
+            <Alert variant="info" role="status" size="small">
                 <Heading size="xsmall" level="3" spacing>
                     Vi har opprettet søknad for denne perioden
                 </Heading>
@@ -77,7 +77,7 @@ export function OptIn({
 
     if (!sykmeldingNyereEnn4Mnd) {
         return (
-            <Alert variant="info" size="small">
+            <Alert variant="info" role="status" size="small">
                 <Heading size="xsmall" level="3" spacing>
                     Søknadsfristen er gått ut
                 </Heading>

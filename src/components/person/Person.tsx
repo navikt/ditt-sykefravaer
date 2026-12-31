@@ -105,7 +105,7 @@ function SykmeldingPicker() {
 
     return (
         <div>
-            <InlineMessage status="warning" className="mt-2" size="small">
+            <InlineMessage status="warning" className="mt-2" size="small" role="status">
                 Endring av scenario vil slette eventuelle innsendinger og endringer du har gjort.
             </InlineMessage>
             {grupper.map(([gruppe, scenarioer]) => (

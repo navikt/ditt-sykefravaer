@@ -51,7 +51,7 @@ function FrilanserSection({ sykmeldingId, sykmeldingStartDato, arbeidssituasjon 
 
     if (hasError) {
         return (
-            <Alert variant="error" className="mt-4">
+            <Alert variant="error" role="alert" className="mt-4">
                 Vi klarte dessverre ikke å hente informasjonen som trengs for at du kan bruke sykmeldingen. Vennligst
                 prøv igjen senere.
             </Alert>

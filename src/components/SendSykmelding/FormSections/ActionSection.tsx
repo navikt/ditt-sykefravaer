@@ -67,7 +67,7 @@ function ActionSection({ sykmeldingId, sendResult, onSykmeldingAvbrutt }: Props)
                 />
             )}
             {sendResult.isError && (
-                <Alert className="mt-8" variant="error">
+                <Alert className="mt-8" variant="error" role="alert">
                     <Heading size="small" level="3" spacing>
                         Klarte ikke å sende inn sykmeldingen
                     </Heading>
@@ -110,7 +110,7 @@ function AvbrytTrengerNySykmelding({ sykmeldingId }: { sykmeldingId: string }): 
                 Avbryt sykmeldingen
             </Button>
             {avbrytMutation.isError && (
-                <Alert className="mt-4" variant="error">
+                <Alert className="mt-4" variant="error" role="alert">
                     Det oppsto en feil ved avbryting av sykmeldingen. Vennligst prøv igjen senere.
                 </Alert>
             )}
@@ -170,7 +170,7 @@ function AvbrytSykmeldingen({
                 onClick={closeAvbryt}
             />
             {avbrytMutation.isError && (
-                <Alert className="mt-4" variant="error">
+                <Alert className="mt-4" variant="error" role="alert">
                     Det oppsto en feil ved avbryting av sykmeldingen. Vennligst prøv igjen senere.
                 </Alert>
             )}

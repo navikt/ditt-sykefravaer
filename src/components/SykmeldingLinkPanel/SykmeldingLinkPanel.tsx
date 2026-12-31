@@ -6,6 +6,7 @@ import { Sykmelding } from '../../types/sykmelding/sykmelding'
 
 import Lenkepanel from './Lenkepanel/Lenkepanel'
 import styles from './SykmeldingLinkPanel.module.css'
+import Alert from '../alert/Alert'
 
 export enum SortBy {
     DATE = 'DATE',
@@ -40,7 +41,16 @@ export default function SykmeldingLinkPanel({
         }
 
         if (type === 'NYE_SYKMELDINGER') {
-            return <BodyShort className="my-8">Du har ingen nye sykmeldinger</BodyShort>
+            return (
+                <>
+                    <BodyShort className="my-8">
+                        Du har ingen nye sykmeldinger
+                        <Alert variant="error" role="status">
+                            Vi har problemer med baksystemene for øyeblikket.
+                        </Alert>
+                    </BodyShort>
+                </>
+            )
         }
     }
 

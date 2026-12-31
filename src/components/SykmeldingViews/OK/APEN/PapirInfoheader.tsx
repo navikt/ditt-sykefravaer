@@ -55,7 +55,7 @@ function PapirInfoheader(): ReactElement {
                     </Button>
 
                     {avbrytMutation.isError && (
-                        <Alert className="mt-8" variant="error">
+                        <Alert className="mt-8" variant="error" role="alert">
                             En feil oppstod som gjorde at sykmeldingen ikke kunne avbrytes. Prøv igjen senere.
                         </Alert>
                     )}

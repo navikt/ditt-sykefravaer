@@ -48,7 +48,9 @@ function SykmeldingkvitteringPage(): ReactElement {
     if (error) {
         return (
             <KvitteringWrapper>
-                <Alert variant="error">Sykmeldingen kunne ikke hentes. Prøv igjen senere.</Alert>
+                <Alert variant="error" role="status">
+                    Sykmeldingen kunne ikke hentes. Prøv igjen senere.
+                </Alert>
             </KvitteringWrapper>
         )
     }
@@ -56,7 +58,9 @@ function SykmeldingkvitteringPage(): ReactElement {
         logger.error(`Sykmelding with id ${sykmeldingId} is undefined`)
         return (
             <KvitteringWrapper>
-                <Alert variant="error">En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.</Alert>
+                <Alert variant="error" role="status">
+                    En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.
+                </Alert>
             </KvitteringWrapper>
         )
     }

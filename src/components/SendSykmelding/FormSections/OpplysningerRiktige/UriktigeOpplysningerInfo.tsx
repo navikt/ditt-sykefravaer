@@ -10,7 +10,7 @@ interface UriktigeOpplysningerInfoProps {
 
 function UriktigeOpplysningerInfo({ uriktigeOpplysninger }: UriktigeOpplysningerInfoProps): ReactElement | null {
     return (
-        <Alert variant="info" className="my-8">
+        <Alert variant="info" role="status" className="my-8">
             <Heading spacing size="small" level="3">
                 Du kan fortsatt bruke sykmeldingen
             </Heading>

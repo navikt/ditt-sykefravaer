@@ -53,7 +53,7 @@ function SykmeldingPage(): ReactElement {
     if (olderSykmeldingError || (error && data == null)) {
         return (
             <SykmeldingerWrapper>
-                <Alert variant="error">
+                <Alert variant="error" role="alert" aria-live="polite">
                     <Heading level="1" size="medium" spacing>
                         Det har oppstått en feil
                     </Heading>
@@ -85,7 +85,9 @@ function SykmeldingPage(): ReactElement {
         logger.error(`Sykmelding with id ${sykmeldingId} is undefined`)
         return (
             <SykmeldingerWrapper>
-                <Alert variant="error">En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.</Alert>
+                <Alert variant="error" role="status">
+                    En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.
+                </Alert>
             </SykmeldingerWrapper>
         )
     }

@@ -66,7 +66,7 @@ function InvalidApenSykmelding({ sykmelding }: InvalidApenSykmeldingProps): Reac
 
                 {mutationError && (
                     <div className="mb-4">
-                        <Alert variant="error">
+                        <Alert variant="error" role="status">
                             {' '}
                             {/* TODO */}
                             OOOPS! Noe gikk galt. Prøv igjen senere.

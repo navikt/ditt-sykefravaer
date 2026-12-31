@@ -46,7 +46,7 @@ function ArbeidsgiverRiktigNarmesteLederField({ narmesteLeder }: Props): ReactEl
                 neiTekst="Nei, det er feil person"
             />
             {riktigNarmesteLeder != null && (
-                <Alert className="my-8" variant="info">
+                <Alert className="my-8" variant="info" role={'status'}>
                     {riktigNarmesteLeder === YesOrNo.YES
                         ? `Vi sender sykmeldingen til ${narmesteLeder.navn}, som finner den ved å logge inn på nav.no`
                         : 'Vi ber arbeidsgiveren din om å oppdatere navnet. Du trenger ikke gjøre noe mer.'}

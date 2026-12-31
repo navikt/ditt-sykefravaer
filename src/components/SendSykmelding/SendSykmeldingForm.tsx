@@ -102,7 +102,7 @@ function SendSykmeldingForm({ sykmelding, onSykmeldingAvbrutt }: Props): ReactEl
 
     if (brukerinformasjonData.error || !brukerinformasjonData.data) {
         return (
-            <Alert variant="error">
+            <Alert variant="error" role="status">
                 Vi klarte dessverre ikke å hente informasjonen som trengs for at du kan bruke sykmeldingen. Vennligst
                 prøv igjen senere.
             </Alert>

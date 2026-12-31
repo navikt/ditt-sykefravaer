@@ -20,11 +20,19 @@ function SykmeldingerListAll(): ReactElement {
     }
 
     if (error) {
-        return <Alert variant="error">Vi har problemer med baksystemene for øyeblikket.</Alert>
+        return (
+            <Alert variant="error" role="status">
+                Vi har problemer med baksystemene for øyeblikket.
+            </Alert>
+        )
     }
     if (data == null) {
         logger.error('Sykmeldinger is undefined')
-        return <Alert variant="error">En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.</Alert>
+        return (
+            <Alert variant="error" role="status">
+                En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.
+            </Alert>
+        )
     }
 
     const { underBehandling, apenSykmeldinger, pastSykmeldinger } = filterSykmeldinger(data)
