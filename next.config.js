@@ -11,10 +11,14 @@ const appDirectives = {
     'img-src': ["'self'"],
 }
 
+const skjulLokaltDevOverlay = process.env.NEXT_HIDE_DEV_OVERLAY === 'true'
+
 /**
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
+    devIndicators: skjulLokaltDevOverlay ? false : undefined,
+    experimental: skjulLokaltDevOverlay ? { agentUpgrade: false } : undefined,
     async rewrites() {
         return [
             {
