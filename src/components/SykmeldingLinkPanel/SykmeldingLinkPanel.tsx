@@ -6,7 +6,6 @@ import { Sykmelding } from '../../types/sykmelding/sykmelding'
 
 import Lenkepanel from './Lenkepanel/Lenkepanel'
 import styles from './SykmeldingLinkPanel.module.css'
-import Alert from '../alert/Alert'
 
 export enum SortBy {
     DATE = 'DATE',
