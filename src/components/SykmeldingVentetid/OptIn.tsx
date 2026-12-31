@@ -1,11 +1,12 @@
 import { ReactElement } from 'react'
-import { Alert, BodyShort, Button, Heading, Link, Skeleton } from '@navikt/ds-react'
+import { BodyShort, Button, Heading, Link, Skeleton } from '@navikt/ds-react'
 import { isAfter } from 'date-fns'
 
 import useHarSoknad from '../../hooks/sykmelding/useHarSoknad'
 import useOptIn from '../../hooks/sykmelding/useOptIn'
 import { dagensDato } from '../../utils/dagensDato'
 import { ArbeidssituasjonType } from '../../types/sykmelding/sykmeldingCommon'
+import Alert from '../alert/Alert'
 
 export function OptIn({
     sykmeldingId,
@@ -48,7 +49,7 @@ export function OptIn({
 
     if (optInSuccess) {
         return (
-            <Alert variant="info" role="alert" aria-live="polite" size="small">
+            <Alert variant="info" role="status" size="small">
                 <Heading size="xsmall" level="3" spacing>
                     Vi oppretter søknad etter sykmeldingsperioden er over
                 </Heading>
@@ -62,7 +63,7 @@ export function OptIn({
 
     if (harSoknadData?.harSoknad) {
         return (
-            <Alert variant="info" role="alert" aria-live="polite" size="small">
+            <Alert variant="info" role="status" size="small">
                 <Heading size="xsmall" level="3" spacing>
                     Vi har opprettet søknad for denne perioden
                 </Heading>
@@ -76,7 +77,7 @@ export function OptIn({
 
     if (!sykmeldingNyereEnn4Mnd) {
         return (
-            <Alert variant="info" role="alert" aria-live="polite" size="small">
+            <Alert variant="info" role="status" size="small">
                 <Heading size="xsmall" level="3" spacing>
                     Søknadsfristen er gått ut
                 </Heading>

@@ -1,8 +1,9 @@
-import { Alert, BodyLong, Button, Modal } from '@navikt/ds-react'
+import { BodyLong, Button, Modal } from '@navikt/ds-react'
 import React from 'react'
 
 import useAvkreftNarmesteLeder from '../../hooks/useAvkreftNarmesteLeder'
 import { NarmesteLeder } from '../../types/narmesteLeder'
+import Alert from '.././alert/Alert'
 
 interface BekreftFeilLederProps {
     open: boolean

@@ -1,4 +1,4 @@
-import { Alert, Button } from '@navikt/ds-react'
+import { Button } from '@navikt/ds-react'
 import React from 'react'
 import { UseQueryResult } from '@tanstack/react-query'
 
@@ -8,6 +8,7 @@ import useSoknader from '../../hooks/useSoknader'
 import useTsmSykmeldinger from '../../hooks/useDittSykefravaerSykmeldinger'
 import useVedtak from '../../hooks/useVedtak'
 import { useInntektsmeldinger } from '../../hooks/useInntektsmeldinger'
+import Alert from '../alert/Alert'
 
 interface QueryOgFeilmelding {
     query: UseQueryResult
@@ -60,7 +61,6 @@ const QueryStatusPanel = () => {
                             <li key={idx}>{e.message}</li>
                         ))}
                     </ul>
-
                     <Button
                         onClick={() => {
                             errorQueries.forEach((a) => a.query.refetch())

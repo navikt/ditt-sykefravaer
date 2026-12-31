@@ -1,12 +1,12 @@
 import { ReactElement } from 'react'
 import { useController } from 'react-hook-form'
-import { Alert } from '@navikt/ds-react'
 import { RadioCard, RadioCardGroup } from '@navikt/ds-react/PREVIEW'
 
 import { ArbeidssituasjonType } from '../../../../types/sykmelding/sykmeldingCommon'
 import { FormValues } from '../../SendSykmeldingForm'
 import { QuestionWrapper } from '../../../FormComponents/FormStructure'
 import { arbeidssituasjonDescription, arbeidssituasjonLabel, sporsmal } from '../../../../utils/sporsmal'
+import Alert from '../../.././alert/Alert'
 
 interface Props {
     harAvventendePeriode: boolean

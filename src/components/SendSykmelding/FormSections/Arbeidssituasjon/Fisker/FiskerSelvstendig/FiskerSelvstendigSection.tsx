@@ -1,6 +1,6 @@
 import React, { ReactElement } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert, Skeleton } from '@navikt/ds-react'
+import { Skeleton } from '@navikt/ds-react'
 
 import { Sykmelding } from '../../../../../../types/sykmelding/sykmelding'
 import HarBruktEgenmeldingsPerioderField from '../../Frilanser/HarBruktEgenmeldingsPerioderField'
@@ -15,6 +15,7 @@ import useVentetid from '../../../../../../hooks/sykmelding/useVentetid'
 import { useLockSubmit } from '../../../shared/LockSubmitContext'
 import { onOrAfter } from '../../../../../../utils/dateUtils'
 import { logger } from '@navikt/next-logger'
+import Alert from '../../../../../alert/Alert'
 
 interface Props {
     sykmelding: Sykmelding

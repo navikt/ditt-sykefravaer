@@ -1,9 +1,10 @@
 import { ReactElement } from 'react'
-import { Alert, Detail, Heading } from '@navikt/ds-react'
+import { Detail, Heading } from '@navikt/ds-react'
 
 import { Sykmelding } from '../../../../types/sykmelding/sykmelding'
 import { toReadableDate } from '../../../../utils/dateUtils'
 import SykmeldingSykmeldtSection from '../../../Sykmelding/SykmeldingerSykmeldt/SykmeldingSykmeldtSection'
+import Alert from '../../../alert/Alert'
 
 interface OkUtgattSykmeldingProps {
     sykmelding: Sykmelding

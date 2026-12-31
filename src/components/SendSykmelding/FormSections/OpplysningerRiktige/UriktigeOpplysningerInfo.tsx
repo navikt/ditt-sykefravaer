@@ -1,7 +1,8 @@
 import { ReactElement } from 'react'
-import { Alert, Heading } from '@navikt/ds-react'
+import { Heading } from '@navikt/ds-react'
 
 import { UriktigeOpplysningerType } from '../../../../types/sykmelding/sykmeldingBrukerSvar'
+import Alert from '../../../alert/Alert'
 
 interface UriktigeOpplysningerInfoProps {
     uriktigeOpplysninger: UriktigeOpplysningerType[]
@@ -9,7 +10,7 @@ interface UriktigeOpplysningerInfoProps {
 
 function UriktigeOpplysningerInfo({ uriktigeOpplysninger }: UriktigeOpplysningerInfoProps): ReactElement | null {
     return (
-        <Alert variant="info" aria-live="polite" className="my-8">
+        <Alert variant="info" role="status" className="my-8">
             <Heading spacing size="small" level="3">
                 Du kan fortsatt bruke sykmeldingen
             </Heading>

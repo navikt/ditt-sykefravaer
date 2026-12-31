@@ -1,6 +1,5 @@
 import React, { ReactElement } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { Alert } from '@navikt/ds-react'
 import { logger } from '@navikt/next-logger'
 
 import { useShouldShowSummaryForFrilanser } from '../formProgressUtils'
@@ -11,6 +10,7 @@ import useVentetid from '../../../../../hooks/sykmelding/useVentetid'
 import { ArbeidssituasjonType, YesOrNo } from '../../../../../types/sykmelding/sykmeldingCommon'
 import { onOrAfter } from '../../../../../utils/dateUtils'
 import { useLockSubmit } from '../../shared/LockSubmitContext'
+import Alert from '../../../../alert/Alert'
 
 import HarBruktEgenmeldingsPerioderField from './HarBruktEgenmeldingsPerioderField'
 import FrilanserEgenmeldingPerioderField from './FrilanserEgenmeldingPerioderField'

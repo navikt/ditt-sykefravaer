@@ -1,8 +1,9 @@
 import { ReactElement } from 'react'
-import { Alert, BodyShort, Detail } from '@navikt/ds-react'
+import { BodyShort, Detail } from '@navikt/ds-react'
 
 import { Behandlingsutfall, SykmeldingStatus } from '../../types/sykmelding/sykmelding'
 import { toReadableDate } from '../../utils/dateUtils'
+import Alert from '../alert/Alert'
 
 interface StatusBannerProps {
     sykmeldingStatus: SykmeldingStatus

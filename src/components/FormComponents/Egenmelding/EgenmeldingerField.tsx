@@ -1,4 +1,4 @@
-import { Alert, Button, ErrorMessage } from '@navikt/ds-react'
+import { Button, ErrorMessage } from '@navikt/ds-react'
 import { useController, useFormContext } from 'react-hook-form'
 import { isAfter, isSameDay } from 'date-fns'
 import { ReactElement, useEffect, useLayoutEffect } from 'react'
@@ -8,6 +8,7 @@ import cn from 'classnames'
 import { dateAdd, sortDatesASC, toDate } from '../../../utils/dateUtils'
 import { logUmamiEvent } from '../../umami/umami'
 import { YesOrNo } from '../../../types/sykmelding/sykmeldingCommon'
+import Alert from '../.././alert/Alert'
 
 import HarBruktEgenmelding from './HarBruktEgenmelding'
 import ValgtEgenmeldingsdager from './ValgtEgenmeldingsdager'

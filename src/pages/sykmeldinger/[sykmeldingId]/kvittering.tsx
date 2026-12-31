@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import React, { Fragment, PropsWithChildren, ReactElement } from 'react'
-import { Alert, BodyShort, Box, GuidePanel, Heading, Link as DsLink, Skeleton } from '@navikt/ds-react'
+import { BodyShort, Box, GuidePanel, Heading, Link as DsLink, Skeleton } from '@navikt/ds-react'
 import { logger } from '@navikt/next-logger'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
@@ -24,6 +24,7 @@ import { useToggle } from '../../../toggles/context'
 import useSykmelding from '../../../hooks/sykmelding/useSykmelding'
 import { VentetidInfo } from '../../../components/SykmeldingVentetid/VentetidInfo'
 import { useVisVentetidInfo } from '../../../hooks/sykmelding/useVisVentetidInfo'
+import Alert from '../../../components/alert/Alert'
 
 function SykmeldingkvitteringPage(): ReactElement {
     const sykmeldingId = useGetSykmeldingIdParam()
@@ -47,7 +48,7 @@ function SykmeldingkvitteringPage(): ReactElement {
     if (error) {
         return (
             <KvitteringWrapper>
-                <Alert variant="error" role="alert" aria-live="polite">
+                <Alert variant="error" role="status">
                     Sykmeldingen kunne ikke hentes. Prøv igjen senere.
                 </Alert>
             </KvitteringWrapper>
@@ -57,7 +58,7 @@ function SykmeldingkvitteringPage(): ReactElement {
         logger.error(`Sykmelding with id ${sykmeldingId} is undefined`)
         return (
             <KvitteringWrapper>
-                <Alert variant="error" role="alert" aria-live="polite">
+                <Alert variant="error" role="status">
                     En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.
                 </Alert>
             </KvitteringWrapper>

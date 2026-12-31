@@ -1,6 +1,5 @@
 import { ReactElement, useRef } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Alert } from '@navikt/ds-react'
 
 import { Sykmelding } from '../../types/sykmelding/sykmelding'
 import { ArbeidssituasjonType, Blad, LottOgHyre, YesOrNo } from '../../types/sykmelding/sykmeldingCommon'
@@ -14,6 +13,7 @@ import useBrukerinformasjonById from '../../hooks/sykmelding/useBrukerinformasjo
 import AutoFillerDevTools from '../FormComponents/DevTools/AutoFillerDevTools'
 import { logUmamiEvent, useLogUmamiEvent } from '../umami/umami'
 import { autofillEnabled } from '../../utils/environment'
+import Alert from '../alert/Alert'
 
 import OpplysningerRiktigeSection from './FormSections/OpplysningerRiktige/OpplysningerRiktigeSection'
 import ActionSection from './FormSections/ActionSection'
@@ -102,7 +102,7 @@ function SendSykmeldingForm({ sykmelding, onSykmeldingAvbrutt }: Props): ReactEl
 
     if (brukerinformasjonData.error || !brukerinformasjonData.data) {
         return (
-            <Alert variant="error" role="alert" aria-live="polite">
+            <Alert variant="error" role="status">
                 Vi klarte dessverre ikke å hente informasjonen som trengs for at du kan bruke sykmeldingen. Vennligst
                 prøv igjen senere.
             </Alert>

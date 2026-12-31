@@ -1,5 +1,5 @@
 import { Fragment, PropsWithChildren, ReactElement, useCallback, useEffect, useState } from 'react'
-import { Alert, BodyLong, BodyShort, GuidePanel, Heading, Link, Skeleton } from '@navikt/ds-react'
+import { BodyLong, BodyShort, GuidePanel, Heading, Link, Skeleton } from '@navikt/ds-react'
 import Head from 'next/head'
 import { logger } from '@navikt/next-logger'
 import { range } from 'remeda'
@@ -26,6 +26,7 @@ import { basePath } from '../../../utils/environment'
 import useSykmelding from '../../../hooks/sykmelding/useSykmelding'
 import { StatusEvent, Sykmelding } from '../../../types/sykmelding/sykmelding'
 import useSykmeldinger from '../../../hooks/sykmelding/useSykmeldinger'
+import Alert from '../../../components/alert/Alert'
 
 function SykmeldingPage(): ReactElement {
     const sykmeldingId = useGetSykmeldingIdParam()
@@ -84,7 +85,7 @@ function SykmeldingPage(): ReactElement {
         logger.error(`Sykmelding with id ${sykmeldingId} is undefined`)
         return (
             <SykmeldingerWrapper>
-                <Alert variant="error" role="alert" aria-live="polite">
+                <Alert variant="error" role="status">
                     En uventet feil oppsto. Vennligst kontakt Nav dersom problemet vedvarer.
                 </Alert>
             </SykmeldingerWrapper>
